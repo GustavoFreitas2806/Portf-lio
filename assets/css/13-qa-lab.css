@@ -1,29 +1,24 @@
 /* =========================================================================
-   13. SEÇÃO: QA LAB (computador simulando um teste automatizado)
+   13. QA LAB (computador simulando um teste automatizado)
+   Fica dentro do modal "Saiba mais" de Analista de QA (#modal).
    A animação é controlada por assets/js/modules/qa-lab.js.
    Dentro da tela, os tamanhos usam "em": a fonte da tela é proporcional à
    largura dela (cqw), então tudo escala junto do desktop ao celular.
 ========================================================================= */
 #qa-lab {
     position: relative;
-    overflow: hidden;
-    overflow: clip;
-    isolation: isolate;
-    padding: 12rem 6%;
-    background: var(--t-bg);
     color: var(--t-text);
+    margin: 0 0 4rem;
+    padding: 0.6rem 1.2rem 1rem; /* folga para a inclinação 3D e o brilho do monitor */
+    text-align: left;
 }
 
-#qa-lab .traj-bg {
-    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
-    mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+.modal-lab-sub {
+    margin: -0.6rem 0 2.6rem;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--t-muted);
 }
-
-#qa-lab .orb-1 { top: 15%; left: -14rem; background: var(--t-purple); opacity: 0.22; }
-#qa-lab .orb-2 { top: 40%; right: -14rem; background: var(--t-blue); opacity: 0.18; }
-#qa-lab .orb-3 { top: auto; bottom: 0; left: 30%; background: var(--t-pink); opacity: 0.16; }
-
-#qa-lab .traj-header { margin-bottom: 6rem; }
 
 .lab-grid {
     display: grid;
@@ -998,26 +993,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .off-power { animation: labPulse 2.2s ease-in-out infinite; }
-
-    @supports (animation-timeline: view()) {
-        #qa-lab .traj-reveal {
-            animation: trajUp linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 90%;
-        }
-
-        #qa-lab .lab-stage {
-            animation: trajLeft linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 55%;
-        }
-
-        #qa-lab .lab-panel {
-            animation: trajRight linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 55%;
-        }
-    }
 }
 
 /* -------------------------------------------------------------------------
@@ -1026,10 +1001,6 @@
 @media (max-width: 1100px) {
     .lab-grid { grid-template-columns: minmax(0, 1fr); gap: 5rem; }
     .lab-panel { max-width: 64rem; width: 100%; margin: 0 auto; }
-}
-
-@media (max-width: 900px) {
-    #qa-lab { padding: 10rem 5%; }
 }
 
 @media (max-width: 640px) {
@@ -1051,129 +1022,4 @@
     .br-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .br-product:nth-child(3) { display: none; }
     .dk-watermark { font-size: 4em; }
-}
-
-/* =========================================================================
-   13.1 LIGAÇÃO MURAL → QA LAB
-   Cabo de dados que sai dos certificados de QA, passa por "Da teoria à
-   prática" e se conecta na porta do monitor, ligando o computador.
-   Desenhado por assets/js/modules/mural-link.js.
-========================================================================= */
-.mural-lab {
-    position: relative;
-    background: var(--t-bg);
-}
-
-.mural-lab > #qa-lab { padding-top: 2rem; }
-
-.ml-svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 3;
-    overflow: visible;
-    pointer-events: none;
-}
-
-.ml-base {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.07);
-    stroke-width: 2;
-    stroke-linejoin: round;
-}
-
-.ml-glow {
-    fill: none;
-    stroke: url(#mlGrad);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    filter: drop-shadow(0 0 6px rgba(255, 77, 141, 0.65));
-}
-
-/* Ponto brilhante na ponta do cabo enquanto ele se preenche */
-.ml-spark {
-    fill: #fff;
-    opacity: 0;
-    filter: drop-shadow(0 0 5px #ff4d8d) drop-shadow(0 0 12px #ff4d8d);
-    transition: opacity 0.3s ease;
-}
-
-/* Pacotes de dados correndo pelo cabo depois de conectado */
-.ml-packet {
-    fill: #fff;
-    opacity: 0;
-    filter: drop-shadow(0 0 4px #7b8cff) drop-shadow(0 0 10px #ff4d8d);
-    transition: opacity 0.5s ease;
-}
-
-.mural-lab.is-plugged .ml-packet { opacity: 0.95; }
-
-/* Ponto "Da teoria à prática" (reaproveita .jl-node/.jl-pill/.jl-arrow de 07-jornada.css) */
-.mural-link {
-    position: relative;
-    z-index: 4;
-    display: flex;
-    justify-content: center;
-    padding: 8rem 0 7rem;
-}
-
-.ml-node .jl-pill i { color: var(--t-pink); }
-
-/* Ponto de partida do cabo (abaixo do mural): apagado até a rolagem chegar nele */
-.ml-start {
-    fill: #3a3a44;
-    transition: fill 0.4s ease, filter 0.4s ease;
-}
-
-.ml-start.is-on {
-    fill: var(--t-orange);
-    filter: drop-shadow(0 0 6px rgba(255, 138, 61, 0.9));
-}
-
-.ml-start-ring {
-    fill: none;
-    stroke: rgba(255, 138, 61, 0.55);
-    stroke-width: 1.5;
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-}
-
-@keyframes mlRing {
-    0%   { opacity: 0.9; transform: scale(0.5); }
-    100% { opacity: 0;   transform: scale(2.2); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .ml-start-ring.is-on { animation: mlRing 2s ease-out infinite; }
-}
-
-/* Porta na lateral do monitor onde o cabo se conecta */
-.pc-port {
-    position: absolute;
-    left: -0.7rem;
-    top: 50%;
-    width: 0.9rem;
-    height: 3.2rem;
-    margin-top: -1.6rem;
-    border-radius: 0.4rem 0 0 0.4rem;
-    background: linear-gradient(90deg, #3a3a44, #22222a);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-right: 0;
-    transition: background 0.4s ease, box-shadow 0.4s ease;
-}
-
-.mural-lab.is-plugged .pc-port {
-    background: linear-gradient(90deg, #ff4d8d, #a259ff);
-    box-shadow: 0 0 14px rgba(255, 77, 141, 0.8);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ml-packet { display: none; }
-}
-
-@media (max-width: 640px) {
-    .mural-link { padding: 6rem 0 5rem; }
-    .pc-port { left: -0.5rem; width: 0.6rem; height: 2.4rem; margin-top: -1.2rem; }
 }

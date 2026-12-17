@@ -20,7 +20,7 @@ assets/
 │   ├── 09-destaque.css     Seção Destaque (galeria + projeto)
 │   ├── 10-footer.css       Rodapé
 │   ├── 11-lightbox.css     Imagem em tela cheia
-│   ├── 13-qa-lab.css       Seção QA Lab (computador com o teste animado)
+│   ├── 13-qa-lab.css       QA Lab (computador com o teste animado, no modal de Analista de QA)
 │   └── 12-responsivo.css   Ajustes gerais para tablet e celular (carregado por último)
 ├── js/
 │   ├── i18n/
@@ -35,7 +35,7 @@ assets/
 │       ├── trajetoria.js   Botão "Ver mais" da Trajetória (celular)
 │       ├── journey.js      Linha animada entre Sobre mim e Trajetória
 │       ├── qa-lab.js       Roteiro da animação do QA Lab (textos PT/EN ficam neste arquivo)
-│       └── mural-link.js   Cabo de dados que liga o Mural ao computador do QA Lab
+│       └── mural-link.js   Cabo de dados que liga o Mural à galeria do Destaque
 ├── img/
 │   ├── perfil/             Fotos e avatar (gustavo.jpg, eu-ios.png)
 │   ├── icones/             Ícones dos cards do Sobre mim

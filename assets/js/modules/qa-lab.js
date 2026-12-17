@@ -3,8 +3,9 @@
 // Roteiro: liga o PC → área de trabalho → abre "Testes QA" → o teste
 // abre o marketplace, tenta acessar "Meus Pedidos" sem login, é
 // redirecionado, faz login e só então acessa → "Teste aprovado".
-// Começa sozinho quando a seção aparece na tela (uma vez) e pode ser
-// repetido pelo botão. Textos em PT/EN no objeto TEXT abaixo.
+// Fica dentro do modal "Saiba mais" de Analista de QA: começa sozinho
+// quando o modal abre, reinicia ao fechar e pode ser repetido pelo botão.
+// Textos em PT/EN no objeto TEXT abaixo.
 // ==========================================================
 (function () {
     const lab = document.querySelector('#qa-lab');
@@ -359,22 +360,28 @@
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Início automático: quando o cabo vindo do Mural conecta no monitor (mural-link.js).
-    // Se essa ligação não existir na página, liga quando a seção aparece na tela.
-    const hasCable = !!document.querySelector('.mural-lab .ml-svg');
+    // Início automático: o computador fica no topo do modal "Saiba mais" de
+    // Analista de QA. Liga quando o modal abre; ao fechar o modal, a
+    // execução é cancelada e tudo volta ao início para rodar de novo na próxima vez.
+    const modal = lab.closest('.modal-overlay');
+    let autoTimer = 0;
 
-    document.addEventListener('labpower', () => {
-        if (!reduceMotion.matches && screen.dataset.state === 'off') setTimeout(run, 350);
-    });
-
-    if (!hasCable && 'IntersectionObserver' in window && !reduceMotion.matches) {
-        const io = new IntersectionObserver((entries) => {
-            if (entries.some((e) => e.isIntersecting)) {
-                io.disconnect();
-                if (screen.dataset.state === 'off') setTimeout(run, 500);
+    if (modal) {
+        let wasOpen = false;
+        new MutationObserver(() => {
+            const open = modal.classList.contains('show');
+            if (open === wasOpen) return;
+            wasOpen = open;
+            clearTimeout(autoTimer);
+            if (open) {
+                // Espera a animação de abertura do modal (0.45s) antes de ligar
+                if (!reduceMotion.matches && screen.dataset.state === 'off') autoTimer = setTimeout(run, 700);
+            } else {
+                runId++; // cancela as esperas da execução em andamento
+                reset();
+                setButton('idle');
             }
-        }, { threshold: 0.45 });
-        io.observe(stage);
+        }).observe(modal, { attributes: true, attributeFilter: ['class'] });
     }
 
     // Inclinação 3D do computador seguindo o mouse (só com mouse, sem "menos movimento")

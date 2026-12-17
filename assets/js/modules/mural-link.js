@@ -1,45 +1,40 @@
 // ==========================================================
-// MURAL → QA LAB: cabo de dados entre as duas seções
+// MURAL → DESTAQUE: cabo de dados entre as duas seções
 // O cabo nasce num ponto centralizado abaixo do mural, passa por
-// "Da teoria à prática" e desce pela lateral até a porta do monitor.
-// Tudo se preenche conforme a rolagem; quando o cabo
-// chega ao monitor ele "pluga" e dispara o evento "labpower", que liga
-// o computador do QA Lab (ver qa-lab.js).
+// "Da teoria à prática" e desce pela lateral até a porta da galeria do
+// projeto em destaque. Tudo se preenche conforme a rolagem; quando o
+// cabo chega na galeria ela "liga" (classe .is-plugged no contêiner).
 // ==========================================================
 (function () {
-    const wrap = document.querySelector('.mural-lab');
+    const wrap = document.querySelector('.mural-feat');
     if (!wrap) return;
 
-    const NS = 'http://www.w3.org/2000/svg';
     const svg = wrap.querySelector('.ml-svg');
     const grad = svg && svg.querySelector('#mlGrad');
-    const branchGroup = svg && svg.querySelector('.ml-branches');
-    const trunkBase = svg && svg.querySelector('.ml-base');
-    const trunk = svg && svg.querySelector('.ml-trunk');
+    const startBase = svg && svg.querySelector('#mlStartBase');
+    const startCable = svg && svg.querySelector('#mlStart');
+    const trunkBase = svg && svg.querySelector('#mlTrunkBase');
+    const trunk = svg && svg.querySelector('#mlTrunk');
     const spark = svg && svg.querySelector('.ml-spark');
+    const start = svg && svg.querySelector('.ml-start');
+    const startRing = svg && svg.querySelector('.ml-start-ring');
     const grid = wrap.querySelector('.cert-grid');
     const hint = wrap.querySelector('.mural-hint');
     const node = wrap.querySelector('.ml-node');
-    const labGrid = wrap.querySelector('#qa-lab .lab-grid');
-    const labHeader = wrap.querySelector('#qa-lab .traj-header');
-    const port = wrap.querySelector('.pc-port');
-    const stage = wrap.querySelector('#qa-lab .lab-stage');
-    const pc = stage && stage.querySelector('.pc');
-    const start = svg && svg.querySelector('.ml-start');
-    const startRing = svg && svg.querySelector('.ml-start-ring');
-    if (!svg || !trunk || !start || !grid || !node || !labGrid || !labHeader || !port || !stage) return;
+    const featGrid = wrap.querySelector('#destaque .feat-grid');
+    const featHeader = wrap.querySelector('#destaque .traj-header');
+    const port = wrap.querySelector('.feat-port');
+    if (!svg || !trunk || !startCable || !start || !grid || !node || !featGrid || !featHeader || !port) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Cada cabo: { glow, len, y0, y1, card? } (y em coordenadas da página)
-    let cables = [];
-    let trunkCable = null;
-    let trunkHead = null;
+    // Cada cabo: { glow, len, y0, y1 } (y em coordenadas da página)
+    let first = null;
+    let main = null;
     let nodeY = 0;
-    let plugged = false;
     let ticking = false;
 
-    // Posição de layout relativa ao .mural-lab (ignora transformações/animações)
+    // Posição de layout relativa ao contêiner (ignora transformações/animações)
     function pos(el) {
         let x = 0, y = 0, e = el;
         while (e && e !== wrap) {
@@ -68,71 +63,26 @@
         return d + ` L ${last[0]} ${last[1]}`;
     }
 
-    function makePath(cls) {
-        const p = document.createElementNS(NS, 'path');
-        p.setAttribute('class', cls);
-        return p;
-    }
-
-    // Posição da porta como ela aparece na tela (já com a inclinação 3D do
-    // monitor), convertida para as coordenadas do .mural-lab. A medida é feita
-    // em relação ao .lab-stage (que não gira), para não sofrer com os efeitos
-    // de rolagem aplicados às seções.
-    function portPoint() {
-        const st = pos(stage);
-        const sr = stage.getBoundingClientRect();
-        const pr = port.getBoundingClientRect();
-        const scale = sr.width / (stage.offsetWidth || sr.width) || 1;
-        return [
-            st.x + (pr.left - sr.left) / scale + 2,
-            st.y + (pr.top + pr.height / 2 - sr.top) / scale,
-        ];
-    }
-
-    // Desenha (ou redesenha) o cabo principal até a posição atual da porta
-    function drawTrunk() {
-        if (!trunkHead) return;
-        const { pillX, y0, turnY, laneX } = trunkHead;
-        const [px, py] = portPoint();
-        const td = roundedPath([[pillX, y0], [pillX, turnY], [laneX, turnY], [laneX, py], [px, py]], 20);
-        trunkBase.setAttribute('d', td);
-        trunk.setAttribute('d', td);
-        trunkCable.len = trunk.getTotalLength();
-        trunk.style.strokeDasharray = `${trunkCable.len}`;
-    }
-
-    // Enquanto o monitor se inclina (mouse + transição de 0.7s), o fim do
-    // cabo acompanha a porta quadro a quadro
-    let followUntil = 0;
-    let following = false;
-    function followLoop() {
-        drawTrunk();
-        update();
-        if (performance.now() < followUntil) requestAnimationFrame(followLoop);
-        else following = false;
-    }
-    function follow() {
-        followUntil = performance.now() + 900;
-        if (!following) {
-            following = true;
-            requestAnimationFrame(followLoop);
-        }
+    function draw(base, glow, pts, radius, y0, y1) {
+        const d = roundedPath(pts, radius);
+        base.setAttribute('d', d);
+        glow.setAttribute('d', d);
+        const len = glow.getTotalLength();
+        glow.style.strokeDasharray = `${len}`;
+        return { glow, len, y0, y1 };
     }
 
     function build() {
         const wrapTop = wrap.getBoundingClientRect().top + window.scrollY;
         const g = pos(grid);
         const n = pos(node);
-        const lg = pos(labGrid);
-        const lh = pos(labHeader);
+        const fg = pos(featGrid);
+        const fh = pos(featHeader);
         const pt = pos(port);
         const pillX = n.x + n.w / 2;
         const carousel = getComputedStyle(grid).display === 'flex';
 
-        branchGroup.innerHTML = '';
-        cables = [];
-
-        // --- Início do cabo: ponto centralizado logo abaixo do mural
+        // --- Início: ponto centralizado logo abaixo do mural
         //     (no celular, abaixo da dica "Arraste para o lado")
         const from = carousel && hint && hint.offsetParent ? pos(hint) : g;
         const startY = from.y + from.h + 26;
@@ -141,27 +91,16 @@
             c.setAttribute('cx', pillX);
             c.setAttribute('cy', startY);
         });
-        const branches = [{ pts: [[pillX, startY], [pillX, n.y]], card: null }];
+        first = draw(startBase, startCable, [[pillX, startY], [pillX, n.y]], 16,
+            wrapTop + startY, wrapTop + n.y);
 
-        branches.forEach(({ pts, card }) => {
-            const d = roundedPath(pts, 16);
-            const base = makePath('ml-base');
-            const glow = makePath('ml-glow');
-            base.setAttribute('d', d);
-            glow.setAttribute('d', d);
-            branchGroup.append(base, glow);
-            const len = glow.getTotalLength();
-            glow.style.strokeDasharray = `${len}`;
-            cables.push({ glow, len, y0: wrapTop + pts[0][1], y1: wrapTop + n.y, card });
-        });
-
-        // --- Cabo principal: do ponto até a porta do monitor, pela lateral esquerda
-        const laneX = Math.max(8, lg.x - 34);
-        const turnY = lh.y - 30;
+        // --- Cabo principal: do ponto até a porta da galeria, pela lateral esquerda
+        const laneX = Math.max(8, fg.x - 34);
+        const turnY = fh.y - 30;
         const portY = pt.y + pt.h / 2;
-        trunkHead = { pillX, y0: n.y + n.h, turnY, laneX };
-        trunkCable = { glow: trunk, len: 0, y0: wrapTop + n.y + n.h, y1: wrapTop + portY };
-        drawTrunk();
+        main = draw(trunkBase, trunk,
+            [[pillX, n.y + n.h], [pillX, turnY], [laneX, turnY], [laneX, portY], [pt.x + 2, portY]], 20,
+            wrapTop + n.y + n.h, wrapTop + portY);
 
         nodeY = wrapTop + n.y + n.h / 2;
 
@@ -180,24 +119,23 @@
 
     function update() {
         ticking = false;
-        if (!trunkCable) return;
+        if (!main) return;
 
         // A "ponta" do cabo acompanha 62% da altura da tela
         const tip = window.scrollY + window.innerHeight * 0.62;
         let sparkPoint = null;
 
-        cables.forEach((c) => {
-            const p = progressOf(c, tip);
-            c.glow.style.strokeDashoffset = `${c.len * (1 - p)}`;
-            if (p > 0 && p < 1 && !sparkPoint) sparkPoint = c.glow.getPointAtLength(c.len * p);
-        });
-        const startOn = reduceMotion.matches || tip >= cables[0].y0;
+        const fp = progressOf(first, tip);
+        startCable.style.strokeDashoffset = `${first.len * (1 - fp)}`;
+        if (fp > 0 && fp < 1) sparkPoint = startCable.getPointAtLength(first.len * fp);
+
+        const startOn = reduceMotion.matches || tip >= first.y0;
         start.classList.toggle('is-on', startOn);
         if (startRing) startRing.classList.toggle('is-on', startOn);
 
-        const tp = progressOf(trunkCable, tip);
-        trunk.style.strokeDashoffset = `${trunkCable.len * (1 - tp)}`;
-        if (tp > 0 && tp < 1) sparkPoint = trunk.getPointAtLength(trunkCable.len * tp);
+        const tp = progressOf(main, tip);
+        trunk.style.strokeDashoffset = `${main.len * (1 - tp)}`;
+        if (tp > 0 && tp < 1) sparkPoint = trunk.getPointAtLength(main.len * tp);
 
         if (sparkPoint && !reduceMotion.matches) {
             spark.setAttribute('cx', sparkPoint.x);
@@ -208,15 +146,7 @@
         }
 
         node.classList.toggle('is-lit', reduceMotion.matches || tip >= nodeY);
-
-        const isPlugged = tp >= 1;
-        wrap.classList.toggle('is-plugged', isPlugged);
-
-        // Conectou pela primeira vez: liga o computador
-        if (isPlugged && !plugged) {
-            plugged = true;
-            document.dispatchEvent(new CustomEvent('labpower'));
-        }
+        wrap.classList.toggle('is-plugged', tp >= 1);
     }
 
     function requestUpdate() {
@@ -227,11 +157,6 @@
     }
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
-
-    // O monitor inclina com o mouse: o cabo acompanha
-    stage.addEventListener('pointermove', follow, { passive: true });
-    stage.addEventListener('pointerleave', follow);
-    if (pc) pc.addEventListener('transitionrun', follow);
     window.addEventListener('resize', build);
     window.addEventListener('load', build);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
@@ -246,5 +171,5 @@
     build();
 
     // Permite recalcular pelo console: muralLink.build() / muralLink.update()
-    window.muralLink = { build, update, follow };
+    window.muralLink = { build, update };
 })();

@@ -212,10 +212,9 @@ const translations = {
 
         // --- DESTAQUE BENTO GRID ---
         "destaque_titulo": "Projeto em <em>Destaque</em>",
-        "menu_lab": "QA Lab",
         "ml_texto": "Da teoria à prática",
-        "lab_titulo": "Teste <em>automatizado</em> ao vivo",
-        "lab_sub": "Uma simulação de como um teste automatizado valida se o usuário precisa estar logado para acessar a área de pedidos de um marketplace.",
+        "lab_titulo": "Na prática: um teste automatizado rodando",
+        "lab_sub": "Uma simulação do meu dia a dia: o teste valida se o usuário precisa estar logado para acessar a área de pedidos de um marketplace.",
         "bento_tag_status": "Hackathon CPS & Oracle",
         "bento_proj_title": "TechFour - Diversidade e Inclusão / 2023",
         "bento_proj_desc": "Plataforma educacional e de gestão de diversidade/inclusão corporativa. O foco do sistema é criar trilhas de aprendizado, oferecer transmissões ao vivo e garantir um ambiente seguro de trabalho através de um canal anônimo e relatórios de desempenho.",
@@ -451,10 +450,9 @@ const translations = {
 
         // --- DESTAQUE BENTO GRID ---
         "destaque_titulo": "Project <em>Spotlight</em>",
-        "menu_lab": "QA Lab",
         "ml_texto": "From theory to practice",
-        "lab_titulo": "Live <em>automated</em> test",
-        "lab_sub": "A simulation of how an automated test checks that users must be signed in to access the orders area of a marketplace.",
+        "lab_titulo": "In practice: an automated test running",
+        "lab_sub": "A simulation of my day-to-day work: the test checks that users must be signed in to access the orders area of a marketplace.",
         "bento_tag_status": "Hackathon CPS & Oracle",
         "bento_proj_title": "TechFour - Diversity and Inclusion / 2023",
         "bento_proj_desc": "Educational platform and corporate diversity/inclusion management. The system's focus is to create learning trails, offer live broadcasts, and ensure a safe work environment through an anonymous channel and performance reports.",

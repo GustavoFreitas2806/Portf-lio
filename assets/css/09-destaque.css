@@ -388,3 +388,137 @@
     border: 0;
 }
 
+
+/* =========================================================================
+   8.1 LIGAÇÃO MURAL → DESTAQUE
+   Cabo de dados que nasce abaixo do mural, passa por "Da teoria à prática"
+   e se conecta na porta da galeria do projeto em destaque.
+   Desenhado por assets/js/modules/mural-link.js.
+========================================================================= */
+.mural-feat {
+    position: relative;
+    background: var(--t-bg);
+}
+
+/* O espaço entre as duas seções fica com o ponto de ligação */
+.mural-feat > #certificacoes { padding-bottom: 4rem; }
+.mural-feat > #destaque { padding-top: 2rem; }
+
+.ml-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.ml-base {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.07);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.ml-glow {
+    fill: none;
+    stroke: url(#mlGrad);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px rgba(255, 77, 141, 0.65));
+}
+
+/* Ponto brilhante na ponta do cabo enquanto ele se preenche */
+.ml-spark {
+    fill: #fff;
+    opacity: 0;
+    filter: drop-shadow(0 0 5px #ff4d8d) drop-shadow(0 0 12px #ff4d8d);
+    transition: opacity 0.3s ease;
+}
+
+/* Pacotes de dados correndo pelo cabo depois de conectado */
+.ml-packet {
+    fill: #fff;
+    opacity: 0;
+    filter: drop-shadow(0 0 4px #7b8cff) drop-shadow(0 0 10px #ff4d8d);
+    transition: opacity 0.5s ease;
+}
+
+.mural-feat.is-plugged .ml-packet { opacity: 0.95; }
+
+/* Ponto "Da teoria à prática" (reaproveita .jl-node/.jl-pill/.jl-arrow de 07-jornada.css) */
+.mural-link {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    padding: 8rem 0 7rem;
+}
+
+.ml-node .jl-pill i { color: var(--t-pink); }
+
+/* Ponto de partida do cabo (abaixo do mural): apagado até a rolagem chegar nele */
+.ml-start {
+    fill: #3a3a44;
+    transition: fill 0.4s ease, filter 0.4s ease;
+}
+
+.ml-start.is-on {
+    fill: var(--t-orange);
+    filter: drop-shadow(0 0 6px rgba(255, 138, 61, 0.9));
+}
+
+.ml-start-ring {
+    fill: none;
+    stroke: rgba(255, 138, 61, 0.55);
+    stroke-width: 1.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes mlRing {
+    0%   { opacity: 0.9; transform: scale(0.5); }
+    100% { opacity: 0;   transform: scale(2.2); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ml-start-ring.is-on { animation: mlRing 2s ease-out infinite; }
+}
+
+/* Porta na lateral da galeria onde o cabo se conecta */
+.feat-port {
+    position: absolute;
+    left: -0.7rem;
+    top: 50%;
+    z-index: 4;
+    width: 0.9rem;
+    height: 3.2rem;
+    margin-top: -1.6rem;
+    border-radius: 0.4rem 0 0 0.4rem;
+    background: linear-gradient(90deg, #3a3a44, #22222a);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-right: 0;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Conectado: a porta acende e a moldura da galeria ganha a borda em gradiente */
+.mural-feat.is-plugged .feat-port {
+    background: linear-gradient(90deg, #ff4d8d, #a259ff);
+    box-shadow: 0 0 14px rgba(255, 77, 141, 0.8);
+}
+
+.mural-feat.is-plugged .feat-media {
+    background: var(--t-grad);
+    box-shadow: 0 30px 70px -30px rgba(255, 77, 141, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ml-packet { display: none; }
+}
+
+@media (max-width: 640px) {
+    .mural-link { padding: 6rem 0 5rem; }
+    .feat-port { left: -0.5rem; width: 0.6rem; height: 2.4rem; margin-top: -1.2rem; }
+}
