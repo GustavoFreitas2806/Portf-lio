@@ -137,8 +137,8 @@
     border-radius: 1rem;
     font-size: 1.5rem;
     color: var(--t-blue);
-    background: rgba(61, 139, 255, 0.12);
-    border: 1px solid rgba(61, 139, 255, 0.3);
+    background: rgba(var(--t-blue-rgb), 0.12);
+    border: 1px solid rgba(var(--t-blue-rgb), 0.3);
 }
 
 /* Selos de informação (ex.: modal Estudante) */
@@ -222,7 +222,7 @@
 .tech-card.spring i { color: #6DB33F !important; } /* Verde Spring */
 .tech-card.mysql i { color: #00758F !important; }  /* Azul MySQL */
 .tech-card.poo i { color: #9b59b6 !important; }    /* Roxo OO */
-.tech-card.api i { color: #2980b9 !important; }    /* Azul API */
+.tech-card.api i { color: var(--t-blue) !important; } /* Azul API */
 
 /* MODAL STUDENT (FATEC) */
 .tech-card.dev-academic i { color: #B22222 !important; }  /* Vermelho */

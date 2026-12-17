@@ -102,8 +102,8 @@
     margin-bottom: 2.6rem;
     padding: 1.8rem;
     border-radius: 1.6rem;
-    border: 1px solid rgba(61, 139, 255, 0.25);
-    background: rgba(61, 139, 255, 0.06);
+    border: 1px solid rgba(var(--t-blue-rgb), 0.25);
+    background: rgba(var(--t-blue-rgb), 0.06);
 }
 
 .feat-highlight-icon {
@@ -116,7 +116,7 @@
     font-size: 2.2rem;
     color: #fff;
     background: linear-gradient(135deg, var(--t-blue), var(--t-purple));
-    box-shadow: 0 12px 26px -12px rgba(61, 139, 255, 0.7);
+    box-shadow: 0 12px 26px -12px rgba(var(--t-blue-rgb), 0.7);
 }
 
 .feat-highlight h4 {

@@ -162,8 +162,8 @@
     place-items: center;
     border-radius: 1.3rem;
     font-size: 1.9rem;
-    background: rgba(61, 139, 255, 0.12);
-    border: 1px solid rgba(61, 139, 255, 0.3);
+    background: rgba(var(--t-blue-rgb), 0.12);
+    border: 1px solid rgba(var(--t-blue-rgb), 0.3);
 }
 
 .traj-group-title::before,
@@ -171,11 +171,11 @@
     content: '';
     height: 1px;
     width: min(14rem, 12vw);
-    background: linear-gradient(90deg, transparent, rgba(61, 139, 255, 0.7));
+    background: linear-gradient(90deg, transparent, rgba(var(--t-blue-rgb), 0.7));
 }
 
 .traj-group-title::after {
-    background: linear-gradient(90deg, rgba(61, 139, 255, 0.7), transparent);
+    background: linear-gradient(90deg, rgba(var(--t-blue-rgb), 0.7), transparent);
 }
 
 /* --- Linha do tempo (alternada no desktop) --- */
@@ -504,7 +504,7 @@
 #trajetoria .term-prompt { color: var(--t-orange); }
 #trajetoria .term-line.json { border-left-color: var(--t-purple); }
 #trajetoria .json-key { color: var(--t-pink); }
-#trajetoria .json-string { color: #9ec5ff; }
+#trajetoria .json-string { color: #b8c0ff; }
 #trajetoria .term-cursor { background: var(--t-pink); }
 
 /* --- Animações (desativadas para quem prefere menos movimento) --- */

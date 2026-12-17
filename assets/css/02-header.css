@@ -156,6 +156,15 @@ nav a.active::after {
     transform: scaleX(1);
 }
 
+nav a { white-space: nowrap; }
+
+/* Telas médias (antes do menu virar "hambúrguer"): menu mais compacto para caber as 6 abas */
+@media (min-width: 996px) and (max-width: 1240px) {
+    header { gap: 1rem; }
+    nav a { padding: 0.9rem 1.15rem; font-size: 1.35rem; }
+    .logo { font-size: 1.6rem; }
+}
+
 /* Ícone do Menu Mobile (Escondido no Desktop) */
 #menu-icon {
     display: none;

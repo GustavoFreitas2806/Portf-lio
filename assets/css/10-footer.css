@@ -54,7 +54,7 @@
 .api-email-btn:hover {
     border-color: var(--cor-fonte);
     transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(41, 128, 185, 0.2);
+    box-shadow: 0 10px 20px rgba(var(--t-blue-rgb), 0.2);
 }
 
 .api-email-btn .method {
@@ -126,7 +126,7 @@
 }
 
 .social-box:hover {
-    background: rgba(41, 128, 185, 0.1);
+    background: rgba(var(--t-blue-rgb), 0.1);
     border-color: var(--cor-fonte);
     transform: translateY(-5px);
 }

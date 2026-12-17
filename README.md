@@ -16,11 +16,12 @@ assets/
 │   ├── 05-modais.css       Pop-ups "Saiba mais" e "Ver projeto"
 │   ├── 06-trajetoria.css   Trajetória + componentes compartilhados (ver abaixo)
 │   ├── 07-jornada.css      Fundo contínuo e linha que liga Sobre mim → Trajetória
-│   ├── 08-mural.css        Seção Mural (certificações e trabalhos criativos)
+│   ├── 08-mural.css        Seção Mural (certificações e cursos)
 │   ├── 09-destaque.css     Seção Destaque (galeria + projeto)
 │   ├── 10-footer.css       Rodapé
 │   ├── 11-lightbox.css     Imagem em tela cheia
-│   └── 12-responsivo.css   Ajustes gerais para tablet e celular
+│   ├── 13-qa-lab.css       Seção QA Lab (computador com o teste animado)
+│   └── 12-responsivo.css   Ajustes gerais para tablet e celular (carregado por último)
 ├── js/
 │   ├── i18n/
 │   │   └── translations.js Todos os textos em PT e EN (carregar antes dos módulos)
@@ -32,7 +33,9 @@ assets/
 │       ├── navbar.js       Barra de progresso e estado "rolado" do menu
 │       ├── hero-typing.js  Texto digitado do Inicial
 │       ├── trajetoria.js   Botão "Ver mais" da Trajetória (celular)
-│       └── journey.js      Linha animada entre Sobre mim e Trajetória
+│       ├── journey.js      Linha animada entre Sobre mim e Trajetória
+│       ├── qa-lab.js       Roteiro da animação do QA Lab (textos PT/EN ficam neste arquivo)
+│       └── mural-link.js   Cabo de dados que liga o Mural ao computador do QA Lab
 ├── img/
 │   ├── perfil/             Fotos e avatar (gustavo.jpg, eu-ios.png)
 │   ├── icones/             Ícones dos cards do Sobre mim

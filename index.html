@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="assets/css/09-destaque.css" />
   <link rel="stylesheet" href="assets/css/10-footer.css" />
   <link rel="stylesheet" href="assets/css/11-lightbox.css" />
+  <link rel="stylesheet" href="assets/css/13-qa-lab.css" />
   <link rel="stylesheet" href="assets/css/12-responsivo.css" />
 
   <link rel="icon" href="assets/img/perfil/eu-ios.png" type="image/png">
@@ -41,6 +42,7 @@
       <a href="#projects" class="nav-link" data-lang="menu_sobre">Sobre mim</a>
       <a href="#trajetoria" class="nav-link" data-lang="menu_trajetoria">Trajetória</a>
       <a href="#certificacoes" class="nav-link" data-lang="menu_cursos">Mural</a>
+      <a href="#qa-lab" class="nav-link" data-lang="menu_lab">QA Lab</a>
       <a href="#destaque" class="nav-link" data-lang="menu_destaque">Destaque</a>
     </nav>
 
@@ -128,10 +130,10 @@
             <li><i class="fab fa-java"></i> Java</li>
             <li><i class="fas fa-robot"></i> Selenium</li>
             <li><i class="fas fa-check-circle"></i> JUnit</li>
-            <li><i class="fas fa-leaf"></i> Spring Boot</li>
+            <li><i class="fas fa-ghost"></i> Kiro</li>
             <li><i class="fab fa-js"></i> JavaScript</li>
             <li><i class="fas fa-database"></i> MySQL</li>
-            <li><i class="fab fa-python"></i> Python</li>
+            <li><i class="fab fa-aws"></i> AWS</li>
             <li><i class="fab fa-html5"></i> HTML5</li>
             <li><i class="fab fa-css3-alt"></i> CSS3</li>
             <li><i class="fab fa-git-alt"></i> Git</li>
@@ -143,10 +145,10 @@
             <li><i class="fab fa-java"></i> Java</li>
             <li><i class="fas fa-robot"></i> Selenium</li>
             <li><i class="fas fa-check-circle"></i> JUnit</li>
-            <li><i class="fas fa-leaf"></i> Spring Boot</li>
+            <li><i class="fas fa-ghost"></i> Kiro</li>
             <li><i class="fab fa-js"></i> JavaScript</li>
             <li><i class="fas fa-database"></i> MySQL</li>
-            <li><i class="fab fa-python"></i> Python</li>
+            <li><i class="fab fa-aws"></i> AWS</li>
             <li><i class="fab fa-html5"></i> HTML5</li>
             <li><i class="fab fa-css3-alt"></i> CSS3</li>
             <li><i class="fab fa-git-alt"></i> Git</li>
@@ -158,7 +160,12 @@
 
     </div>
 
+    <!-- Indicador de rolagem: mouse no desktop, gesto de deslizar no celular -->
     <a href="#projects" class="hero-scroll" aria-label="Rolar para Sobre mim"><span></span></a>
+    <a href="#projects" class="hero-swipe" aria-label="Deslize para ver mais">
+      <span class="swipe-hand" aria-hidden="true"><i class="fas fa-hand-pointer"></i></span>
+      <span class="swipe-label" data-lang="hero_swipe">Deslize</span>
+    </a>
   </section>
 
   <!-- ===== JORNADA: Sobre mim + Trajetória com fundo contínuo e linha de ligação ===== -->
@@ -541,6 +548,29 @@
   </div>
   <!-- ===== FIM DA JORNADA ===== -->
 
+  <!-- ===== MURAL + QA LAB: cabo de dados que nasce abaixo do mural e liga o computador
+       (desenhado por assets/js/modules/mural-link.js) ===== -->
+  <div class="mural-lab">
+
+    <svg class="ml-svg" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="mlGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+          <stop offset="0" stop-color="#ff8a3d" />
+          <stop offset="0.5" stop-color="#ff4d8d" />
+          <stop offset="1" stop-color="#7b8cff" />
+        </linearGradient>
+      </defs>
+      <g class="ml-branches"></g>
+      <path class="ml-base" id="mlTrunkBase" d="" />
+      <path class="ml-glow ml-trunk" id="mlTrunk" d="" />
+      <circle class="ml-packet" r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mlTrunk" /></animateMotion></circle>
+      <circle class="ml-packet" r="3.5"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#mlTrunk" /></animateMotion></circle>
+      <circle class="ml-packet" r="3.5"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#mlTrunk" /></animateMotion></circle>
+      <circle class="ml-start-ring" r="9" cx="-40" cy="-40" />
+      <circle class="ml-start" r="4.5" cx="-40" cy="-40" />
+      <circle class="ml-spark" r="4.5" cx="-20" cy="-20" />
+    </svg>
+
   <section class="certifications mural" id="certificacoes">
 
     <div class="traj-bg" aria-hidden="true">
@@ -552,8 +582,8 @@
     <div class="traj-header traj-reveal">
       <p class="traj-eyebrow"><i class="fas fa-award"></i> <span data-lang="menu_cursos">Mural</span></p>
       <h2 class="traj-title" data-lang="mural_titulo">Mural de <em>Certificações</em> e Cursos</h2>
-      <p class="traj-sub" data-lang="mural_sub">Cursos e certificações que concluí, e os trabalhos criativos que faço
-        além do código.</p>
+      <p class="traj-sub" data-lang="mural_sub">Cursos e certificações que concluí ao longo da minha formação em
+        tecnologia e qualidade de software.</p>
     </div>
 
     <!-- ===== CERTIFICAÇÕES ===== -->
@@ -630,48 +660,206 @@
 
     <!-- Só aparece no celular, onde os certificados viram um carrossel -->
     <p class="mural-hint"><i class="fas fa-arrows-alt-h"></i> <span data-lang="arraste_lado">Arraste para o lado</span></p>
+  </section>
 
-    <!-- ===== ALÉM DO CÓDIGO ===== -->
-    <h3 class="traj-group-title traj-reveal creative-group">
-      <i class="fas fa-lightbulb"></i> <span data-lang="free_titulo">Além do Código: Criatividade</span>
-    </h3>
-    <p class="creative-sub traj-reveal" data-lang="free_subtitulo">Trabalhos paralelos e freelances onde aplico minha
-      visão audiovisual</p>
+  <!-- Ponto "Da teoria à prática": o cabo passa por aqui a caminho do monitor -->
+  <div class="mural-link">
+    <a href="#qa-lab" class="jl-node ml-node">
+      <span class="jl-pill"><i class="fas fa-microchip"></i> <span data-lang="ml_texto">Da teoria à prática</span></span>
+      <span class="jl-arrow"><i class="fas fa-chevron-down"></i></span>
+    </a>
+  </div>
 
-    <div class="creative-grid">
+  <!-- ===== QA LAB: computador simulando um teste automatizado (assets/js/modules/qa-lab.js) ===== -->
+  <section class="qa-lab" id="qa-lab">
 
-      <article class="xp-card creative-card">
-        <div class="creative-icon"><i class="fas fa-film"></i></div>
-        <h4 class="creative-title" data-lang="free_card1_titulo">Edição de Vídeo</h4>
-        <p class="creative-desc" data-lang="free_card1_desc">Criação de cortes dinâmicos, transições, tratamento de áudio
-          e correção de cor para tornar o conteúdo audiovisual mais engajador e com ritmo ideal para plataformas de
-          vídeo.</p>
-      </article>
-
-      <article class="xp-card creative-card">
-        <div class="creative-icon"><i class="fas fa-palette"></i></div>
-        <h4 class="creative-title" data-lang="free_card2_titulo">Design e Edição de Imagens</h4>
-        <p class="creative-desc" data-lang="free_card2_desc">Manipulação de fotos, criação de thumbnails atrativas e
-          elaboração de peças gráficas para redes sociais, utilizando conceitos de composição e teoria das cores.</p>
-      </article>
-
-      <article class="xp-card creative-card">
-        <div class="creative-icon"><i class="fas fa-chalkboard"></i></div>
-        <h4 class="creative-title" data-lang="free_card3_titulo">Apresentações Profissionais</h4>
-        <p class="creative-desc" data-lang="free_card3_desc">Desenvolvimento de slides de alto impacto visual. Transformo
-          dados complexos em apresentações limpas, estruturadas e persuasivas para o mundo corporativo ou acadêmico.</p>
-      </article>
-
-      <article class="xp-card creative-card">
-        <div class="creative-icon"><i class="fas fa-video"></i></div>
-        <h4 class="creative-title" data-lang="free_card4_titulo">Gravação e Produção</h4>
-        <p class="creative-desc" data-lang="free_card4_desc">Captação de material bruto com atenção aos detalhes práticos
-          de produção: iluminação adequada, enquadramento de câmera e clareza na captação de voz.</p>
-      </article>
-
+    <div class="traj-bg" aria-hidden="true">
+      <span class="traj-orb orb-1"></span>
+      <span class="traj-orb orb-2"></span>
+      <span class="traj-orb orb-3"></span>
     </div>
 
+    <div class="traj-header traj-reveal">
+      <p class="traj-eyebrow"><i class="fas fa-flask"></i> <span data-lang="menu_lab">QA Lab</span></p>
+      <h2 class="traj-title" data-lang="lab_titulo">Teste <em>automatizado</em> ao vivo</h2>
+      <p class="traj-sub" data-lang="lab_sub">Uma simulação de como um teste automatizado valida se o usuário precisa
+        estar logado para acessar a área de pedidos de um marketplace.</p>
+    </div>
+
+    <div class="lab-grid">
+
+      <!-- ===== COMPUTADOR ===== -->
+      <div class="lab-stage">
+        <div class="pc">
+          <div class="pc-monitor">
+            <div class="pc-screen" data-state="off">
+
+              <!-- Área de trabalho (fica por baixo das telas de desligado/boot) -->
+              <div class="scr-desktop">
+                <span class="dk-watermark" aria-hidden="true">QA OS</span>
+
+                <div class="dk-icons">
+                  <div class="dk-icon" data-app="tests">
+                    <span class="dk-icon-img tests"><i class="fas fa-vial"></i></span>
+                    <span class="dk-icon-label" data-lab="icon_tests">Testes QA</span>
+                  </div>
+                  <div class="dk-icon" data-app="browser">
+                    <span class="dk-icon-img browser"><i class="fas fa-globe"></i></span>
+                    <span class="dk-icon-label" data-lab="icon_browser">Navegador</span>
+                  </div>
+                  <div class="dk-icon" data-app="files">
+                    <span class="dk-icon-img files"><i class="fas fa-folder"></i></span>
+                    <span class="dk-icon-label" data-lab="icon_files">Projetos</span>
+                  </div>
+                </div>
+
+                <!-- Janela: execução do teste -->
+                <div class="win win-runner">
+                  <div class="win-bar">
+                    <span class="win-dots"><i></i><i></i><i></i></span>
+                    <span class="win-title"><i class="fab fa-java"></i> <span data-lab="runner_title">MeusPedidosTest.java</span></span>
+                  </div>
+                  <div class="run-log" aria-live="polite"></div>
+                </div>
+
+                <!-- Janela: navegador com o marketplace -->
+                <div class="win win-browser">
+                  <div class="win-bar">
+                    <span class="win-dots"><i></i><i></i><i></i></span>
+                    <span class="br-url"><i class="fas fa-lock"></i> <span class="br-url-text">shopqa.com</span></span>
+                    <span class="br-robot" title="Controlado por teste automatizado"><i class="fas fa-robot"></i></span>
+                  </div>
+
+                  <div class="br-header">
+                    <span class="br-logo"><i class="fas fa-bag-shopping"></i> ShopQA</span>
+                    <span class="br-search"><i class="fas fa-search"></i> <span data-lab="br_search">Buscar produtos...</span></span>
+                    <span class="br-link" data-lab="br_deals">Ofertas</span>
+                    <span class="br-link br-link-orders"><i class="fas fa-box"></i> <span data-lab="br_orders">Meus Pedidos</span></span>
+                    <span class="br-btn-login" data-lab="br_login">Entrar</span>
+                    <span class="br-user"><i class="fas fa-circle-user"></i> <span data-lab="br_hello">Olá, Gustavo</span></span>
+                  </div>
+
+                  <div class="br-body">
+                    <!-- Página inicial -->
+                    <div class="view view-home" data-view="home">
+                      <div class="br-banner">
+                        <div>
+                          <strong data-lab="home_title">Ofertas da semana</strong>
+                          <span data-lab="home_sub">Até 40% off em tecnologia</span>
+                        </div>
+                        <i class="fas fa-tags"></i>
+                      </div>
+                      <div class="br-products">
+                        <div class="br-product"><span class="pi p1"><i class="fas fa-headphones"></i></span><span data-lab="prod_1">Fone Bluetooth</span><b>R$ 199</b></div>
+                        <div class="br-product"><span class="pi p2"><i class="fas fa-keyboard"></i></span><span data-lab="prod_2">Teclado Mecânico</span><b>R$ 349</b></div>
+                        <div class="br-product"><span class="pi p3"><i class="fas fa-computer-mouse"></i></span><span data-lab="prod_3">Mouse Gamer</span><b>R$ 129</b></div>
+                      </div>
+                    </div>
+
+                    <!-- Login -->
+                    <div class="view view-login" data-view="login">
+                      <div class="lf-card">
+                        <p class="lf-alert"><i class="fas fa-lock"></i> <span data-lab="login_alert">Faça login para acessar seus pedidos</span></p>
+                        <strong class="lf-title" data-lab="login_title">Entrar na sua conta</strong>
+                        <span class="lf-label" data-lab="login_email">E-mail</span>
+                        <div class="fld fld-email"><span class="fld-val"></span></div>
+                        <span class="lf-label" data-lab="login_pass">Senha</span>
+                        <div class="fld fld-pass"><span class="fld-val"></span></div>
+                        <span class="lf-submit" data-lab="login_submit">Entrar</span>
+                      </div>
+                    </div>
+
+                    <!-- Meus Pedidos -->
+                    <div class="view view-orders" data-view="orders">
+                      <strong class="or-title"><i class="fas fa-box"></i> <span data-lab="orders_title">Meus Pedidos</span></strong>
+                      <div class="or-row"><span class="or-icon p2"><i class="fas fa-keyboard"></i></span><span class="or-info"><b>#10234</b><span data-lab="prod_2">Teclado Mecânico</span></span><span class="or-status ok" data-lab="st_delivered">Entregue</span></div>
+                      <div class="or-row"><span class="or-icon p1"><i class="fas fa-headphones"></i></span><span class="or-info"><b>#10251</b><span data-lab="prod_1">Fone Bluetooth</span></span><span class="or-status go" data-lab="st_transit">Em trânsito</span></div>
+                      <div class="or-row"><span class="or-icon p3"><i class="fas fa-computer-mouse"></i></span><span class="or-info"><b>#10263</b><span data-lab="prod_3">Mouse Gamer</span></span><span class="or-status wait" data-lab="st_processing">Processando</span></div>
+                    </div>
+
+                    <div class="br-loading"><span class="spinner"></span></div>
+
+                    <!-- Resultado final -->
+                    <div class="br-check">
+                      <span class="check-circle"><i class="fas fa-check"></i></span>
+                      <strong data-lab="check_title">Teste aprovado</strong>
+                      <span data-lab="check_sub">Acesso liberado somente após o login</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dk-taskbar">
+                  <span class="tb-start"><img src="assets/img/perfil/eu-ios.png" alt="" /></span>
+                  <span class="tb-app" data-app="tests"><i class="fas fa-vial"></i></span>
+                  <span class="tb-app" data-app="browser"><i class="fas fa-globe"></i></span>
+                  <span class="tb-clock">09:41</span>
+                </div>
+
+                <!-- Cursor do robô de testes -->
+                <span class="lab-cursor" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.4 L11.6 22 L14.6 20.7 L11.7 14.2 L18 14.2 Z" /></svg>
+                </span>
+              </div>
+
+              <!-- Tela: inicializando -->
+              <div class="scr-boot">
+                <span class="boot-logo"><i class="fas fa-vial"></i></span>
+                <strong>QA OS</strong>
+                <span class="boot-bar"><i></i></span>
+                <span class="boot-text" data-lab="boot">Iniciando...</span>
+              </div>
+
+              <!-- Tela: desligado -->
+              <button type="button" class="scr-off">
+                <span class="off-power"><i class="fas fa-power-off"></i></span>
+                <span data-lab="off_hint">Clique para ligar e rodar o teste</span>
+              </button>
+
+            </div>
+            <span class="pc-glare" aria-hidden="true"></span>
+            <span class="pc-port" aria-hidden="true"></span>
+            <span class="pc-led" aria-hidden="true"></span>
+          </div>
+          <div class="pc-neck"></div>
+          <div class="pc-base"></div>
+        </div>
+        <div class="pc-shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- ===== CENÁRIO DE TESTE ===== -->
+      <aside class="xp-card lab-panel">
+        <div class="lab-panel-top">
+          <span class="feat-label" data-lab="panel_label">Cenário de teste</span>
+          <span class="lab-status" data-status="idle"><span class="lab-status-dot"></span><span class="lab-status-text" data-lab="status_idle">Aguardando</span></span>
+        </div>
+        <h3 class="lab-panel-title" data-lab="panel_title">“Meus Pedidos” exige login</h3>
+
+        <ol class="lab-steps">
+          <li class="lab-step" data-step="1"><span class="ls-icon"></span><span class="ls-text"><b data-lab="kw_given">Dado</b> <span data-lab="s1">que o usuário não está logado</span></span></li>
+          <li class="lab-step" data-step="2"><span class="ls-icon"></span><span class="ls-text"><b data-lab="kw_when">Quando</b> <span data-lab="s2">ele tenta acessar “Meus Pedidos”</span></span></li>
+          <li class="lab-step" data-step="3"><span class="ls-icon"></span><span class="ls-text"><b data-lab="kw_then">Então</b> <span data-lab="s3">é redirecionado para o login</span></span></li>
+          <li class="lab-step" data-step="4"><span class="ls-icon"></span><span class="ls-text"><b data-lab="kw_when">Quando</b> <span data-lab="s4">faz login com credenciais válidas</span></span></li>
+          <li class="lab-step" data-step="5"><span class="ls-icon"></span><span class="ls-text"><b data-lab="kw_then">Então</b> <span data-lab="s5">acessa a aba “Meus Pedidos”</span></span></li>
+        </ol>
+
+        <div class="lab-progress"><i></i></div>
+
+        <ul class="feat-tech lab-tech">
+          <li><i class="fab fa-java"></i> Java</li>
+          <li><i class="fas fa-robot"></i> Selenium WebDriver</li>
+          <li><i class="fas fa-check-circle"></i> JUnit</li>
+        </ul>
+
+        <button type="button" class="hero-btn primary lab-run">
+          <i class="fas fa-play"></i> <span class="lab-run-text" data-lab="btn_run">Rodar teste</span>
+        </button>
+      </aside>
+
+    </div>
   </section>
+
+  </div>
+  <!-- ===== FIM MURAL + QA LAB ===== -->
 
   <section class="bento-section destaque" id="destaque">
 
@@ -1242,7 +1430,7 @@
         </a>
 
         <a href="assets/docs/techfour/apostila.pdf" download="apostila.pdf" class="tech-card" style="text-decoration: none; color: inherit; cursor: pointer;">
-          <i class="fas fa-book" style="color: #3498db !important;"></i>
+          <i class="fas fa-book" style="color: var(--t-blue) !important;"></i>
           <div class="tech-info">
             <strong data-lang="proj_doc_apo">Apostila</strong>
             <span data-lang="proj_doc_apo_sub">PDF - Diversidade</span>
@@ -1367,6 +1555,8 @@
   <script src="assets/js/modules/hero-typing.js"></script>
   <script src="assets/js/modules/trajetoria.js"></script>
   <script src="assets/js/modules/journey.js"></script>
+  <script src="assets/js/modules/qa-lab.js"></script>
+  <script src="assets/js/modules/mural-link.js"></script>
 </body>
 
 </html>

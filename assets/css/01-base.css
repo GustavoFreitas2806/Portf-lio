@@ -15,7 +15,7 @@
 
 :root {
     --cor-background: rgb(26, 26, 26);
-    --cor-fonte: rgb(41, 128, 185);
+    --cor-fonte: #7b8cff;
     --cor-fonte-dourado: hsl(45, 54%, 58%);
     --espacamento: 10px;
     --cor--fonte--tema--claro: rgb(0, 102, 204);
@@ -40,7 +40,7 @@ body{
 }
 
 span{
-    color: rgb(41, 128, 185)
+    color: var(--t-blue)
 }
 
 /* --- PALETA DO TEMA (usada em todo o site) ---
@@ -55,7 +55,8 @@ span{
     --t-orange: #ff8a3d;
     --t-pink: #ff4d8d;
     --t-purple: #a259ff;
-    --t-blue: #3d8bff;
+    --t-blue: #7b8cff;          /* azul-lavanda: faz a ponte entre o roxo e o azul */
+    --t-blue-rgb: 123, 140, 255; /* mesma cor, para usar com transparência: rgba(var(--t-blue-rgb), 0.2) */
     --t-grad: linear-gradient(90deg, var(--t-orange), var(--t-pink), var(--t-purple));
 }
 

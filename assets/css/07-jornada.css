@@ -228,7 +228,7 @@
 
 .academic-terminal:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(41, 128, 185, 0.3);
+    box-shadow: 0 15px 40px rgba(var(--t-blue-rgb), 0.3);
 }
 
 .terminal-header {

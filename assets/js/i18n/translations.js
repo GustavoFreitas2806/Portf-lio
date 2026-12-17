@@ -24,6 +24,7 @@ const translations = {
         "home_desc": "Seja muito bem-vindo (a) ao meu portfólio. Aqui quero que veja um pouquinho mais sobre quem eu sou, sobre minha vida acadêmica e profissional.",
         "btn_saiba_mais": "Saiba mais",
         "exp_with": "Experiência com",
+        "hero_swipe": "Deslize",
 
         // --- SIDEBAR (SOBRE MIM) ---
         "titulo_contatos": "Contatos",
@@ -200,27 +201,21 @@ const translations = {
         "tag_suporte": "Suporte Técnico",
 
         // --- CRIATIVIDADE ---
-        "free_titulo": "Além do Código: Criatividade",
-        "free_subtitulo": "Trabalhos paralelos e freelances onde aplico minha visão audiovisual",
-        "free_card1_titulo": "Edição de Vídeo",
-        "free_card1_desc": "Criação de cortes dinâmicos, transições, tratamento de áudio e correção de cor para tornar o conteúdo audiovisual mais engajador e com ritmo ideal para plataformas de vídeo.",
-        "free_card2_titulo": "Design e Edição de Imagens",
-        "free_card2_desc": "Manipulação de fotos, criação de thumbnails atrativas e elaboração de peças gráficas para redes sociais, utilizando conceitos de composição e teoria das cores.",
-        "free_card3_titulo": "Apresentações Profissionais",
-        "free_card3_desc": "Desenvolvimento de slides de alto impacto visual. Transformo dados complexos em apresentações limpas, estruturadas e persuasivas para o mundo corporativo ou acadêmico.",
-        "free_card4_titulo": "Gravação e Produção",
-        "free_card4_desc": "Captação de material bruto com atenção aos detalhes práticos de produção: iluminação adequada, enquadramento de câmera e clareza na captação de voz.",
 
         // --- CERTIFICAÇÕES ---
         "titulo_certificacoes_completo": "Mural de Certificações e Cursos",
         "mural_titulo": "Mural de <em>Certificações</em> e Cursos",
         "cert_grupo": "Certificações & Cursos",
-        "mural_sub": "Cursos e certificações que concluí, e os trabalhos criativos que faço além do código.",
+        "mural_sub": "Cursos e certificações que concluí ao longo da minha formação em tecnologia e qualidade de software.",
         "status_concluido": "Concluído",
         "arraste_lado": "Arraste para o lado",
 
         // --- DESTAQUE BENTO GRID ---
         "destaque_titulo": "Projeto em <em>Destaque</em>",
+        "menu_lab": "QA Lab",
+        "ml_texto": "Da teoria à prática",
+        "lab_titulo": "Teste <em>automatizado</em> ao vivo",
+        "lab_sub": "Uma simulação de como um teste automatizado valida se o usuário precisa estar logado para acessar a área de pedidos de um marketplace.",
         "bento_tag_status": "Hackathon CPS & Oracle",
         "bento_proj_title": "TechFour - Diversidade e Inclusão / 2023",
         "bento_proj_desc": "Plataforma educacional e de gestão de diversidade/inclusão corporativa. O foco do sistema é criar trilhas de aprendizado, oferecer transmissões ao vivo e garantir um ambiente seguro de trabalho através de um canal anônimo e relatórios de desempenho.",
@@ -268,6 +263,7 @@ const translations = {
         "home_desc": "Welcome to my portfolio. Here I'd like to show you a little more about who I am, and my academic and professional life.",
         "btn_saiba_mais": "Learn more",
         "exp_with": "Experience with",
+        "hero_swipe": "Swipe",
 
         // --- SIDEBAR (SOBRE MIM) ---
         "titulo_contatos": "Contact",
@@ -444,27 +440,21 @@ const translations = {
         "tag_suporte": "Technical Support",
 
         // --- CRIATIVIDADE ---
-        "free_titulo": "Beyond Code: Creativity",
-        "free_subtitulo": "Side projects and freelance work where I apply my audiovisual skills",
-        "free_card1_titulo": "Video Editing",
-        "free_card1_desc": "Creating dynamic cuts, transitions, audio mixing, and color correction to make audiovisual content more engaging, with the perfect pacing for video platforms.",
-        "free_card2_titulo": "Image Design & Editing",
-        "free_card2_desc": "Photo manipulation, eye-catching thumbnail creation, and graphic design for social media, utilizing composition concepts and color theory.",
-        "free_card3_titulo": "Professional Presentations",
-        "free_card3_desc": "Development of high-impact visual slides. I transform complex data into clean, structured, and persuasive presentations for corporate or academic environments.",
-        "free_card4_titulo": "Video Recording & Production",
-        "free_card4_desc": "Raw footage capture with strong attention to practical production details: proper lighting, camera framing, and clear voice recording.",
 
         // --- CERTIFICAÇÕES ---
         "titulo_certificacoes_completo": "Wall of Certifications & Courses",
         "mural_titulo": "Wall of <em>Certifications</em> & Courses",
         "cert_grupo": "Certifications & Courses",
-        "mural_sub": "Courses and certifications I have completed, plus the creative work I do beyond code.",
+        "mural_sub": "Courses and certifications I have completed throughout my education in technology and software quality.",
         "status_concluido": "Completed",
         "arraste_lado": "Swipe right",
 
         // --- DESTAQUE BENTO GRID ---
         "destaque_titulo": "Project <em>Spotlight</em>",
+        "menu_lab": "QA Lab",
+        "ml_texto": "From theory to practice",
+        "lab_titulo": "Live <em>automated</em> test",
+        "lab_sub": "A simulation of how an automated test checks that users must be signed in to access the orders area of a marketplace.",
         "bento_tag_status": "Hackathon CPS & Oracle",
         "bento_proj_title": "TechFour - Diversity and Inclusion / 2023",
         "bento_proj_desc": "Educational platform and corporate diversity/inclusion management. The system's focus is to create learning trails, offer live broadcasts, and ensure a safe work environment through an anonymous channel and performance reports.",
