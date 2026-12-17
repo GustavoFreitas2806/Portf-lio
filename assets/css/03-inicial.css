@@ -1,0 +1,434 @@
+/* =========================================================================
+   3. SEÇÃO: INICIAL (HERO)
+   Mesma paleta e fundo da Jornada (variáveis --t-* definidas na seção 6)
+========================================================================= */
+#home.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10rem 6% 7rem;
+    text-align: center;
+}
+
+/* As luzes somem no fim da seção para emendar com o Sobre mim */
+#home .traj-bg {
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
+}
+
+#home .orb-1 { top: -10rem; left: -12rem; }
+#home .orb-2 { top: 18%; right: -14rem; opacity: 0.26; }
+#home .orb-3 { top: 14rem; bottom: auto; left: 14%; opacity: 0.22; } /* brilho atrás da foto */
+
+.hero-inner {
+    width: 100%;
+    max-width: 120rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Imagem de um lado, informações do outro */
+.hero-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 6rem;
+    margin-bottom: 5rem;
+}
+
+.hero-media {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* --- Foto com anel em gradiente + órbita + selos flutuando --- */
+.hero-avatar {
+    position: relative;
+}
+
+/* Órbita tracejada girando em volta da foto */
+.hero-avatar::before {
+    content: '';
+    position: absolute;
+    inset: -2.6rem;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+}
+
+.hero-ring {
+    width: 34rem;
+    height: 34rem;
+    padding: 5px;
+    border-radius: 50%;
+    background: conic-gradient(from var(--traj-angle), var(--t-orange), var(--t-pink), var(--t-purple), var(--t-blue), var(--t-orange));
+    box-shadow: 0 30px 80px -20px rgba(255, 77, 141, 0.6), 0 0 0 12px rgba(255, 255, 255, 0.02);
+}
+
+.hero-ring img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 5px solid var(--t-bg);
+    background: var(--t-card-2);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-avatar:hover .hero-ring img { transform: scale(1.03); }
+
+.hero-chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--t-text);
+    background: rgba(20, 20, 23, 0.85);
+    border: 1px solid var(--t-border);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8);
+}
+
+.hero-chip i { color: var(--t-orange); }
+
+.chip-1 { top: 4rem; left: -4rem; }
+.chip-2 { bottom: 5rem; right: -4.5rem; }
+.chip-2 i { color: var(--t-pink); }
+
+.chip-3 {
+    top: 2rem;
+    right: 1.4rem;
+    width: 4.8rem;
+    height: 4.8rem;
+    font-size: 1.6rem;
+    padding: 0;
+    justify-content: center;
+}
+
+.chip-3 i { color: var(--t-purple); }
+
+/* --- Textos --- */
+#home .hero-hello { margin-bottom: 1.4rem; }
+.hero-hello i { display: inline-block; transform-origin: 70% 75%; }
+
+.hero-title {
+    margin-bottom: 1.2rem;
+    font-size: clamp(4.4rem, 6vw, 7.4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--t-text);
+}
+
+.hero-title em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--t-orange), var(--t-pink), var(--t-purple), var(--t-pink), var(--t-orange));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero-typing {
+    min-height: 1.5em;
+    margin-bottom: 1.8rem;
+    font-size: clamp(2rem, 2.4vw, 2.6rem);
+    font-weight: 500;
+    color: var(--t-text);
+}
+
+.hero-typing > span:first-child { color: var(--t-muted); }
+
+.hero-typed {
+    font-weight: 600;
+    color: var(--t-blue);
+}
+
+.hero-caret {
+    display: inline-block;
+    width: 3px;
+    height: 1.1em;
+    margin-left: 4px;
+    vertical-align: -0.15em;
+    border-radius: 2px;
+    background: var(--t-pink);
+}
+
+.hero-desc {
+    max-width: 62rem;
+    margin-bottom: 2.8rem;
+    font-size: 1.6rem;
+    line-height: 1.7;
+    color: var(--t-muted);
+}
+
+/* --- Botões --- */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1.4rem;
+    margin-bottom: 2.4rem;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 2.8rem;
+    border-radius: 999px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-position 0.6s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-btn span { color: inherit; }
+.hero-btn i { transition: transform 0.3s ease; }
+
+.hero-btn.primary {
+    color: #fff;
+    background: linear-gradient(90deg, var(--t-orange), var(--t-pink), var(--t-purple), var(--t-pink), var(--t-orange));
+    background-size: 200% auto;
+    box-shadow: 0 14px 34px -12px rgba(255, 77, 141, 0.65);
+}
+
+.hero-btn.primary:hover {
+    transform: translateY(-3px);
+    background-position: 100% center;
+    box-shadow: 0 20px 44px -12px rgba(255, 77, 141, 0.85);
+}
+
+.hero-btn.ghost {
+    color: var(--t-text);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.hero-btn.ghost:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 77, 141, 0.5);
+    background-color: rgba(255, 77, 141, 0.08);
+}
+
+.hero-btn:hover i { transform: translateY(3px); }
+
+/* --- Redes sociais --- */
+.hero-social {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.hero-social a {
+    width: 4.6rem;
+    height: 4.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1.4rem;
+    font-size: 1.8rem;
+    color: var(--t-muted);
+    border: 1px solid var(--t-border);
+    background: rgba(255, 255, 255, 0.03);
+    transition: transform 0.3s ease, color 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-social a:hover {
+    color: #fff;
+    border-color: transparent;
+    background: var(--t-grad);
+    transform: translateY(-4px) rotate(-6deg);
+    box-shadow: 0 12px 28px -10px rgba(255, 77, 141, 0.7);
+}
+
+/* --- "Experiência com" (faixa de tecnologias em loop) --- */
+.hero-stack { width: 100%; }
+
+.hero-stack-title {
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--t-blue);
+}
+
+.hero-marquee {
+    display: flex;
+    gap: 1.2rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.hero-track {
+    flex-shrink: 0;
+    display: flex;
+    gap: 1.2rem;
+    min-width: 100%;
+    margin: 0;
+    padding: 0.4rem 0;
+    list-style: none;
+}
+
+.hero-track li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.6rem;
+    border-radius: 999px;
+    font-size: 1.35rem;
+    white-space: nowrap;
+    color: #d4d4d8;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--t-border);
+    transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-track li i { font-size: 1.6rem; color: var(--t-orange); }
+.hero-track li:nth-child(3n+2) i { color: var(--t-pink); }
+.hero-track li:nth-child(3n) i { color: var(--t-purple); }
+
+.hero-track li:hover {
+    color: #fff;
+    border-color: rgba(255, 77, 141, 0.45);
+    background: rgba(255, 77, 141, 0.08);
+}
+
+.hero-marquee:hover .hero-track { animation-play-state: paused; }
+
+/* --- Indicador de rolagem --- */
+.hero-scroll {
+    position: absolute;
+    bottom: 1.4rem;
+    left: 50%;
+    width: 2.6rem;
+    height: 4.2rem;
+    margin-left: -1.3rem;
+    display: flex;
+    justify-content: center;
+    padding-top: 0.7rem;
+    border-radius: 2rem;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    transition: border-color 0.3s ease;
+}
+
+.hero-scroll:hover { border-color: var(--t-pink); }
+
+.hero-scroll span {
+    width: 4px;
+    height: 0.8rem;
+    border-radius: 2px;
+    background: var(--t-pink);
+}
+
+/* --- Animações do Inicial --- */
+@keyframes heroIn      { from { opacity: 0; translate: 0 3rem; } to { opacity: 1; translate: 0 0; } }
+@keyframes heroOut     { to { opacity: 0.15; scale: 0.94; } }
+@keyframes heroWave    { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
+@keyframes heroBlink   { 50% { opacity: 0; } }
+@keyframes heroMarquee { to { transform: translateX(calc(-100% - 1.2rem)); } }
+@keyframes heroWheel   { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(1.4rem); } }
+@keyframes heroChip    { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.9rem; } }
+@keyframes heroOrbit   { to { transform: rotate(360deg); } }
+@keyframes heroFromLeft { from { opacity: 0; translate: -4rem 0; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Entrada: a foto vem da esquerda, os textos sobem em sequência */
+    .hero-media { animation: heroFromLeft 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .hero-content > *,
+    .hero-stack { animation: heroIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .hero-content > *:nth-child(1) { animation-delay: 0.15s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.23s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.31s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.39s; }
+    .hero-content > *:nth-child(5) { animation-delay: 0.47s; }
+    .hero-content > *:nth-child(6) { animation-delay: 0.55s; }
+    .hero-stack { animation-delay: 0.65s; }
+
+    .hero-avatar::before { animation: heroOrbit 40s linear infinite; }
+
+    .hero-ring { animation: trajSpin 6s linear infinite, trajBob 5s ease-in-out infinite; }
+    .hero-chip { animation: heroChip 4s ease-in-out infinite; }
+    .chip-2 { animation-delay: -1.3s; }
+    .chip-3 { animation-delay: -2.6s; }
+    .hero-hello i { animation: heroWave 2.6s ease-in-out infinite; }
+    .hero-title em { animation: trajShine 6s linear infinite; }
+    .hero-caret { animation: heroBlink 1s steps(1) infinite; }
+    .hero-track { animation: heroMarquee 38s linear infinite; }
+    .hero-scroll span { animation: heroWheel 1.8s ease-in-out infinite; }
+
+    /* Ao rolar para baixo, o conteúdo do Inicial se afasta suavemente */
+    @supports (animation-timeline: view()) {
+        #home .hero-inner {
+            animation: heroOut linear both;
+            animation-timeline: view();
+            animation-range: exit 0% exit 100%;
+        }
+    }
+}
+
+/* Sem animação: a faixa de tecnologias vira uma lista fixa */
+@media (prefers-reduced-motion: reduce) {
+    .hero-track[aria-hidden="true"] { display: none; }
+    .hero-track { flex-wrap: wrap; justify-content: center; }
+    .hero-marquee { -webkit-mask-image: none; mask-image: none; }
+}
+
+@media (max-width: 1200px) {
+    .hero-ring { width: 28rem; height: 28rem; }
+    .hero-grid { gap: 4rem; }
+    .hero-typing { min-height: 3em; }
+}
+
+/* Tablet e celular: empilha (foto em cima) e centraliza */
+@media (max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3.4rem;
+        margin-bottom: 4rem;
+    }
+
+    .hero-content {
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-actions { justify-content: center; }
+    .hero-ring { width: 22rem; height: 22rem; }
+    .chip-1 { top: 2rem; left: -5rem; }
+    .chip-2 { bottom: 3rem; right: -5.5rem; }
+    .chip-3 { top: 0; right: 0; }
+}
+
+@media (max-width: 768px) {
+    #home.hero { padding: 12rem 5% 10rem; }
+    .hero-ring { width: 18rem; height: 18rem; }
+    .hero-avatar::before { inset: -1.8rem; }
+}
+
+@media (max-width: 480px) {
+    .hero-ring { width: 15rem; height: 15rem; }
+    .chip-1 { top: 1rem; left: -3.6rem; }
+    .chip-2 { bottom: 1.5rem; right: -3.8rem; }
+    .chip-3 { width: 4rem; height: 4rem; font-size: 1.3rem; }
+    .hero-btn { padding: 1.3rem 2.2rem; }
+}
+

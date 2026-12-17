@@ -1,1 +1,7 @@
 Site do Gustavo/Gustavo_Curriculo.pdf
+
+# Backups, foto original em alta resolução e imagens não usadas (não fazem parte do site)
+_arquivo/
+
+# Arquivos temporários de teste
+_t_*.html

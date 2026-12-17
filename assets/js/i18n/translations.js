@@ -23,12 +23,15 @@ const translations = {
         "sou": "Sou",
         "home_desc": "Seja muito bem-vindo (a) ao meu portfólio. Aqui quero que veja um pouquinho mais sobre quem eu sou, sobre minha vida acadêmica e profissional.",
         "btn_saiba_mais": "Saiba mais",
+        "exp_with": "Experiência com",
 
         // --- SIDEBAR (SOBRE MIM) ---
         "titulo_contatos": "Contatos",
         "btn_baixar_cv": "Baixar CV",
         "quem_sou_eu": "Quem eu sou?",
         "conheca_mais": "Conheça mais:",
+        "sobre_titulo": "Quem eu <em>sou?</em>",
+        "sobre_sub": "Qualidade de software, desenvolvimento e formação em tecnologia: conheça as áreas em que atuo.",
 
         // --- CARDS PRINCIPAIS ---
         "card_qa_titulo": "Analista de Testes",
@@ -39,10 +42,10 @@ const translations = {
         "card_dev_desc": "Desenvolvo sites e aplicativos, construindo projetos tecnológicos que agregam valor.",
         "tech_dev": "Java · SpringBoot · JavaScript · MySql",
         "card_student_titulo": "Estudante de ADS",
-        "card_student_desc": "Estudo na FATEC, no último ano. Sou formado em Técnico em Desenvolvimento de Sistemas pela ETEC.",
+        "card_student_desc": "Formado em ADS pela FATEC BS. Formado também em Técnico em Desenvolvimento de Sistemas pela ETEC.",
         "tech_student": "Gestão de Equipes e Projetos · Desenvolvimento",
         "card_hd_titulo": "Analista de HelpDesk",
-        "card_hd_desc": "Trabalho atualmente respondendo chamados, garantindo a qualidade da experiência do cliente.",
+        "card_hd_desc": "Atuei respondendo chamados, garantindo a qualidade da experiência do cliente.",
         "tech_hd": "Gestão de Chamados N1 · Atendimento ao Cliente",
 
         // --- MODAL: QA ---
@@ -127,7 +130,7 @@ const translations = {
 
         // --- MODAL: HELPDESK ---
         "modal_hd_titulo": "Portfólio: Analista de Suporte Técnico",
-        "modal_hd_desc": "Atuação analítica no suporte técnico, indo além do atendimento. Responsável pela <strong>análise de erros sistêmicos</strong>, validação de regras de negócio conforme documentação e execução de testes em novas funcionalidades, fornecendo feedback qualificado diretamente ao time de desenvolvimento em atualizações quando necessário. Grande atuação em problemas referentes ao relacionamento com o cliente. Realização de treinamentos/apresentações de módulos para os clientes.",
+        "modal_hd_desc": "<em>Atualmente não atuo mais como Analista de HelpDesk, e sim como Analista de QA.</em> Atuação analítica no suporte técnico, indo além do atendimento. Responsável pela <strong>análise de erros sistêmicos</strong>, validação de regras de negócio conforme documentação e execução de testes em novas funcionalidades, fornecendo feedback qualificado diretamente ao time de desenvolvimento em atualizações quando necessário. Grande atuação em problemas referentes ao relacionamento com o cliente. Realização de treinamentos/apresentações de módulos para os clientes.",
         "hd_sec_tools": "Ferramentas & Processos",
         "hd_tool_analise": "Análise",
         "hd_tool_analise_sub": "Erros Sistêmicos",
@@ -156,7 +159,19 @@ const translations = {
         "edu_etec_desc": "Base técnica em lógica de programação e banco de dados. No curso, foram desenvolvidos diversos projetos utilizando linguagens de programação, resolvendo problemas comuns no mercado em exercícios.",
         "tag_logica_programacao": "Lógica de Programação",
         "titulo_xp_profissional": "Experiência Profissional",
-        "data_ago_atual": "Ago/2025 - Atualmente",
+        "traj_eyebrow": "Minha jornada",
+        "jl_texto": "Ver minha trajetória",
+        "traj_titulo": "Trajetória <em>Profissional & Acadêmica</em>",
+        "traj_sub": "Do suporte de TI à garantia de qualidade de software: cada etapa que construiu quem eu sou hoje.",
+        "traj_stat_xp": "Experiências",
+        "traj_stat_edu": "Formações",
+        "traj_stat_inicio": "Início em TI",
+        "badge_atual": "Atual",
+        "data_qa_atual": "Jul/2026 - Atualmente",
+        "xp_qa": "Analista de Testes Automatizados (QA)",
+        "xp_qa_desc": "Atuo na garantia de qualidade do software, validando regras de negócio conforme a documentação, analisando erros sistêmicos e executando testes de novas funcionalidades. Forneço feedback direto ao time de desenvolvimento e garanto a qualidade das entregas.",
+        "tag_qa_bugs": "Reporte de Bugs",
+        "data_ago_atual": "Ago/2025 - Jun/2026",
         "xp_soc_analista": "Analista de HelpDesk",
         "xp_soc_analista_desc": "Responsável pela análise aprofundada de erros sistêmicos e validação de regras de negócio conforme documentação. Atuo também na execução de testes de novas funcionalidades em dias de atualizações, fornecendo feedback direto ao time de desenvolvimento e garantindo a qualidade das entregas. Realizo também, treinamentos para os usuários finais do software e consultorias quando necessário.",
         "tag_map_erros": "Mapeamento de Erros",
@@ -198,10 +213,14 @@ const translations = {
 
         // --- CERTIFICAÇÕES ---
         "titulo_certificacoes_completo": "Mural de Certificações e Cursos",
+        "mural_titulo": "Mural de <em>Certificações</em> e Cursos",
+        "cert_grupo": "Certificações & Cursos",
+        "mural_sub": "Cursos e certificações que concluí, e os trabalhos criativos que faço além do código.",
         "status_concluido": "Concluído",
         "arraste_lado": "Arraste para o lado",
 
         // --- DESTAQUE BENTO GRID ---
+        "destaque_titulo": "Projeto em <em>Destaque</em>",
         "bento_tag_status": "Hackathon CPS & Oracle",
         "bento_proj_title": "TechFour - Diversidade e Inclusão / 2023",
         "bento_proj_desc": "Plataforma educacional e de gestão de diversidade/inclusão corporativa. O foco do sistema é criar trilhas de aprendizado, oferecer transmissões ao vivo e garantir um ambiente seguro de trabalho através de um canal anônimo e relatórios de desempenho.",
@@ -245,15 +264,18 @@ const translations = {
         
         // --- HOME ---
         "ola_sou": "Hello! I am",
-        "sou": "I am a",
+        "sou": "I am",
         "home_desc": "Welcome to my portfolio. Here I'd like to show you a little more about who I am, and my academic and professional life.",
         "btn_saiba_mais": "Learn more",
+        "exp_with": "Experience with",
 
         // --- SIDEBAR (SOBRE MIM) ---
         "titulo_contatos": "Contact",
         "btn_baixar_cv": "Download CV",
         "quem_sou_eu": "Who am I?",
         "conheca_mais": "Learn more:",
+        "sobre_titulo": "Who <em>am I?</em>",
+        "sobre_sub": "Software quality, development and a background in technology: get to know the areas I work in.",
 
         // --- CARDS PRINCIPAIS ---
         "card_qa_titulo": "QA Analyst",
@@ -264,10 +286,10 @@ const translations = {
         "card_dev_desc": "I develop websites and applications, building technological projects that add value.",
         "tech_dev": "Java · SpringBoot · JavaScript · MySql",
         "card_student_titulo": "Systems Analysis Student",
-        "card_student_desc": "I am in my final year at FATEC. I have a degree as a Systems Development Technician from ETEC.",
+        "card_student_desc": "Graduated in Systems Analysis and Development from FATEC BS. Also graduated as a Systems Development Technician from ETEC.",
         "tech_student": "Team and Project Management · Development",
         "card_hd_titulo": "HelpDesk Analyst",
-        "card_hd_desc": "I currently work answering tickets, ensuring the quality of the customer experience.",
+        "card_hd_desc": "I worked answering tickets, ensuring the quality of the customer experience.",
         "tech_hd": "L1 Ticket Management · Customer Service",
 
         // --- MODAL: QA ---
@@ -352,7 +374,7 @@ const translations = {
 
         // --- MODAL: HELPDESK ---
         "modal_hd_titulo": "Portfolio: Technical Support Analyst",
-        "modal_hd_desc": "Analytical role in technical support, going beyond customer service. Responsible for the <strong>analysis of systemic errors</strong>, validation of business rules according to documentation, and execution of tests on new features, providing qualified feedback directly to the development team during updates when necessary. Strong involvement in issues related to customer relationships. Conducting training/presentations of modules for clients.",
+        "modal_hd_desc": "<em>I no longer work as a HelpDesk Analyst; I am currently a QA Analyst.</em> Analytical role in technical support, going beyond customer service. Responsible for the <strong>analysis of systemic errors</strong>, validation of business rules according to documentation, and execution of tests on new features, providing qualified feedback directly to the development team during updates when necessary. Strong involvement in issues related to customer relationships. Conducting training/presentations of modules for clients.",
         "hd_sec_tools": "Tools & Processes",
         "hd_tool_analise": "Analysis",
         "hd_tool_analise_sub": "Systemic Errors",
@@ -381,7 +403,19 @@ const translations = {
         "edu_etec_desc": "Technical foundation in programming logic and databases. During the course, several projects were developed using programming languages, solving common market problems through practical exercises.",
         "tag_logica_programacao": "Programming Logic",
         "titulo_xp_profissional": "Professional Experience",
-        "data_ago_atual": "Aug/2025 - Present",
+        "traj_eyebrow": "My journey",
+        "jl_texto": "See my journey",
+        "traj_titulo": "Professional & <em>Academic Journey</em>",
+        "traj_sub": "From IT support to software quality assurance: every step that shaped who I am today.",
+        "traj_stat_xp": "Experiences",
+        "traj_stat_edu": "Degrees",
+        "traj_stat_inicio": "Started in IT",
+        "badge_atual": "Current",
+        "data_qa_atual": "Jul/2026 - Present",
+        "xp_qa": "Automated Test Analyst (QA)",
+        "xp_qa_desc": "I work on software quality assurance, validating business rules according to the documentation, analyzing systemic errors and executing tests for new features. I provide direct feedback to the development team and ensure the quality of deliveries.",
+        "tag_qa_bugs": "Bug Reporting",
+        "data_ago_atual": "Aug/2025 - Jun/2026",
         "xp_soc_analista": "HelpDesk Analyst",
         "xp_soc_analista_desc": "Responsible for in-depth analysis of systemic errors and validation of business rules according to documentation. I also execute tests for new features on update days, providing direct feedback to the development team and ensuring the quality of deliveries. I also conduct training for end-users of the software and consulting when necessary.",
         "tag_map_erros": "Error Mapping",
@@ -423,10 +457,14 @@ const translations = {
 
         // --- CERTIFICAÇÕES ---
         "titulo_certificacoes_completo": "Wall of Certifications & Courses",
+        "mural_titulo": "Wall of <em>Certifications</em> & Courses",
+        "cert_grupo": "Certifications & Courses",
+        "mural_sub": "Courses and certifications I have completed, plus the creative work I do beyond code.",
         "status_concluido": "Completed",
         "arraste_lado": "Swipe right",
 
         // --- DESTAQUE BENTO GRID ---
+        "destaque_titulo": "Project <em>Spotlight</em>",
         "bento_tag_status": "Hackathon CPS & Oracle",
         "bento_proj_title": "TechFour - Diversity and Inclusion / 2023",
         "bento_proj_desc": "Educational platform and corporate diversity/inclusion management. The system's focus is to create learning trails, offer live broadcasts, and ensure a safe work environment through an anonymous channel and performance reports.",
@@ -461,269 +499,3 @@ const translations = {
     }
 };
 
-// 2. Função que troca o texto na tela
-function changeLanguage(lang) {
-    // Busca todos os elementos que possuem o atributo data-lang
-    const elements = document.querySelectorAll('[data-lang]');
-    
-    elements.forEach(element => {
-        const key = element.getAttribute('data-lang');
-        
-        // Se a chave existir no dicionário do idioma selecionado
-        if (translations[lang] && translations[lang][key]) {
-            // É AQUI A CORREÇÃO: Tem que ser innerHTML para ele ler as tags <strong> e <b>
-            element.innerHTML = translations[lang][key];
-        }
-    });
-}
-
-// 3. Lógica do Menu Dropdown (Visual)
-const langSelector = document.querySelector('.language-selector');
-const selectedLangDisplay = document.querySelector('.selected-lang');
-const langOptions = document.querySelectorAll('.lang-options li');
-
-if (langSelector) {
-  // Abrir/Fechar menu
-  selectedLangDisplay.addEventListener('click', (e) => {
-    e.stopPropagation();
-    langSelector.classList.toggle('active');
-  });
-
-  // Clicar em uma opção (PT ou EN)
-  langOptions.forEach(option => {
-    option.addEventListener('click', () => {
-      const lang = option.getAttribute('data-lang'); // 'pt' ou 'en'
-
-      // A) Chama a função de tradução
-      changeLanguage(lang);
-
-      // B) Atualiza a Bandeira e Texto do Topo
-      const flagClass = option.querySelector('.lang-flag').classList[1]; // ex: 'br'
-      const textCode = option.querySelector('span').innerText;
-
-      // Seleciona os elementos do topo
-      const topFlag = selectedLangDisplay.querySelector('.lang-flag');
-      const topText = selectedLangDisplay.querySelector('.lang-text');
-
-      // Troca a classe da bandeira (remove a antiga e põe a nova)
-      topFlag.className = `lang-flag ${flagClass}`;
-
-      // Troca o texto (PT ou EN)
-      topText.innerText = lang.toUpperCase();
-
-      // Fecha o menu
-      langSelector.classList.remove('active');
-    });
-  });
-
-  // Fechar ao clicar fora
-  document.addEventListener('click', (e) => {
-    if (!langSelector.contains(e.target)) {
-      langSelector.classList.remove('active');
-    }
-  });
-}
-
-// ==========================================================
-// 2. LÓGICAS PRINCIPAIS (SCROLL, MENU MOBILE, MODAIS)
-// ==========================================================
-window.addEventListener('DOMContentLoaded', function () {
-
-  // --- 1. LÓGICA DO MENU MOBILE ---
-  // --- 1. LÓGICA DO MENU MOBILE (SIMPLIFICADA) ---
-  const menuIcon = document.querySelector('#menu-icon');
-  const navbar = document.querySelector('nav');
-  const navLinks = document.querySelectorAll('nav a');
-
-  // Abrir/Fechar ao clicar no ícone
-  if (menuIcon) {
-    menuIcon.addEventListener('click', () => {
-      // Apenas abre/fecha o menu. NÃO mexe no ícone.
-      navbar.classList.toggle('active');
-    });
-  }
-
-  // Fechar o menu ao clicar em um link
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      navbar.classList.remove('active');
-    });
-  });
-
-  // Fechar o menu ao clicar em qualquer link
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      navbar.classList.remove('active');
-      if (menuIcon) menuIcon.classList.remove('fa-times');
-    });
-  });
-
-
-  // --- 2. LÓGICA DE SCROLL (MENU ATIVO + COR) ---
-  const sections = document.querySelectorAll('section');
-  const body = document.body;
-
-  window.addEventListener('scroll', () => {
-    let currentSectionId = '';
-
-    // Descobre qual seção está visível no momento
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
-
-      // O -150 serve para ativar a aba um pouco antes de chegar no topo exato
-      if (window.scrollY >= (sectionTop - 150)) {
-        currentSectionId = section.getAttribute('id');
-      }
-    });
-
-    // Aplica a classe 'active' no link correspondente
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-
-      // Verifica se o link contém o ID da seção atual (ex: href="#certificacoes")
-      if (link.getAttribute('href').includes(currentSectionId)) {
-        link.classList.add('active');
-      }
-    });
-
-    // Muda a cor do tema (Dourado) se não estiver na Home
-    if (currentSectionId && currentSectionId !== 'home') {
-      body.classList.add('cor-dourada');
-    } else {
-      body.classList.remove('cor-dourada');
-    }
-
-    // Fecha o menu mobile se o usuário rolar a tela
-    if (navbar.classList.contains('active')) {
-      navbar.classList.remove('active');
-      if (menuIcon) menuIcon.classList.remove('fa-times');
-    }
-  });
-
-
-  // --- 3. LÓGICA DOS MODAIS (POP-UPS) ---
-  const openModalButtons = document.querySelectorAll(".open-modal");
-  const closeModalButtons = document.querySelectorAll(".close-modal");
-  const modalOverlays = document.querySelectorAll(".modal-overlay");
-
-  // Função para fechar modal
-  const closeModal = (modal) => {
-    modal.classList.remove("show");
-    // Aguarda a transição CSS (300ms) antes de esconder o elemento
-    setTimeout(() => {
-      modal.style.display = "none";
-    }, 300);
-  };
-
-  // Abrir modal
-  openModalButtons.forEach(button => {
-    button.addEventListener("click", (e) => {
-      e.preventDefault();
-      const modalId = button.getAttribute("data-modal-target");
-      const modal = document.querySelector(modalId);
-
-      if (modal) {
-        modal.style.display = "flex";
-        // Truque para forçar o navegador a processar o display flex antes da opacidade
-        void modal.offsetWidth;
-        modal.classList.add("show");
-      }
-    });
-  });
-
-  // Fechar pelo botão X
-  closeModalButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      const modal = button.closest(".modal-overlay");
-      closeModal(modal);
-    });
-  });
-
-  // Fechar clicando fora (no fundo escuro)
-  modalOverlays.forEach(overlay => {
-    overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) {
-        closeModal(overlay);
-      }
-    });
-  });
-
-});
-
-
-// ==========================================================
-// 3. LÓGICA DO CARROSSEL (PROJETO DESTAQUE)
-// ==========================================================
-let slideIndex = 0;
-const slides = document.querySelectorAll('.bento-carousel .slide');
-const dots = document.querySelectorAll('.bento-carousel .dot');
-
-function showSlides(n) {
-    if (!slides.length) return; // Evita erro se a seção for removida no futuro
-    
-    slideIndex = n;
-    
-    // Cria o Loop Infinito (Se passar da última foto, volta pra primeira)
-    if (slideIndex >= slides.length) { slideIndex = 0; }
-    if (slideIndex < 0) { slideIndex = slides.length - 1; }
-    
-    // Esconde todas as imagens e desmarca as bolinhas
-    slides.forEach(slide => slide.classList.remove('active'));
-    dots.forEach(dot => dot.classList.remove('active'));
-    
-    // Mostra a imagem atual e acende a bolinha correspondente
-    slides[slideIndex].classList.add('active');
-    dots[slideIndex].classList.add('active');
-}
-
-// Função para os botões Previous / Next
-function moveSlide(n) {
-    showSlides(slideIndex + n);
-}
-
-// Função para clicar diretamente na bolinha
-function currentSlide(n) {
-    showSlides(n);
-}
-
-// Autoplay: Troca a foto automaticamente a cada 4 segundos
-setInterval(() => {
-    if(slides.length > 0) {
-        moveSlide(1);
-    }
-}, 4000);
-
-
-// ==========================================================
-// 4. LIGHTBOX (IMAGEM EM TELA CHEIA - MODAIS/GALERIA)
-// ==========================================================
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.querySelector('.lightbox-img');
-const lightboxClose = document.querySelector('.lightbox-close');
-
-// Pega todas as imagens que estão dentro das galerias dos modais
-const galleryImages = document.querySelectorAll('.modal-gallery img');
-
-galleryImages.forEach(img => {
-    img.addEventListener('click', () => {
-        lightboxImg.src = img.src; // Copia a imagem exata que foi clicada
-        lightbox.classList.add('active'); // Mostra a tela cheia
-    });
-});
-
-// Fechar ao clicar no "X"
-if(lightboxClose) {
-    lightboxClose.addEventListener('click', () => {
-        lightbox.classList.remove('active');
-    });
-}
-
-// Fechar ao clicar no fundo escuro (fora da imagem) - Excelente UX!
-if(lightbox) {
-    lightbox.addEventListener('click', (e) => {
-        if (e.target !== lightboxImg) {
-            lightbox.classList.remove('active');
-        }
-    });
-}

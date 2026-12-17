@@ -1,0 +1,349 @@
+/* =========================================================================
+   5. MODAIS (GERAIS E INTERNOS)
+========================================================================= */
+/* Fundo escuro com desfoque; aparece com fade */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background-color: rgba(6, 6, 8, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show { opacity: 1; }
+
+/* Janela do modal: card escuro com borda em gradiente e brilho no canto */
+.modal-content {
+    position: relative;
+    width: min(130rem, 100%);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 4.4rem 4.4rem 4rem;
+    border-radius: 2.4rem;
+    border: 1px solid transparent;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(255, 77, 141, 0.12), transparent 40%) padding-box,
+        radial-gradient(circle at 0% 100%, rgba(162, 89, 255, 0.10), transparent 45%) padding-box,
+        linear-gradient(var(--t-card), var(--t-card)) padding-box,
+        linear-gradient(135deg, rgba(255, 138, 61, 0.5), rgba(255, 77, 141, 0.35), rgba(162, 89, 255, 0.5)) border-box;
+    box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.95);
+    color: var(--t-text);
+    opacity: 0;
+    transform: translateY(2.4rem) scale(0.98);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 77, 141, 0.5) transparent;
+}
+
+.modal-content::-webkit-scrollbar { width: 8px; }
+.modal-content::-webkit-scrollbar-track { background: transparent; }
+.modal-content::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: linear-gradient(var(--t-orange), var(--t-pink), var(--t-purple));
+}
+
+.modal-overlay.show .modal-content {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Botão fechar: fica fixo no topo enquanto o conteúdo rola */
+.close-modal {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    width: 4.4rem;
+    height: 4.4rem;
+    display: grid;
+    place-items: center;
+    margin: -2rem -2rem -2.4rem auto;
+    border-radius: 50%;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--t-text);
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(20, 20, 23, 0.85);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.close-modal:hover {
+    border-color: transparent;
+    background: var(--t-grad);
+    transform: rotate(90deg);
+}
+
+/* Título com traço em gradiente acima */
+.modal-header-styled {
+    padding-right: 5rem;
+    margin-bottom: 1.8rem;
+    font-size: clamp(2.6rem, 3vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--t-text);
+}
+
+.modal-header-styled::before {
+    content: '';
+    display: block;
+    width: 4.8rem;
+    height: 4px;
+    margin-bottom: 1.6rem;
+    border-radius: 4px;
+    background: var(--t-grad);
+}
+
+/* Texto de introdução */
+.modal-intro {
+    margin-bottom: 1rem;
+    font-size: 1.55rem;
+    line-height: 1.75;
+    color: var(--t-muted);
+}
+
+.modal-intro strong,
+.concept-card p strong,
+.concept-card p b { color: var(--t-text); font-weight: 600; }
+
+/* Títulos das seções internas (H3) */
+.modal-section-title {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 3.6rem 0 1.6rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--t-blue);
+}
+
+.modal-section-title span { color: inherit; }
+
+.modal-section-title i {
+    width: 3.6rem;
+    height: 3.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    font-size: 1.5rem;
+    color: var(--t-blue);
+    background: rgba(61, 139, 255, 0.12);
+    border: 1px solid rgba(61, 139, 255, 0.3);
+}
+
+/* Selos de informação (ex.: modal Estudante) */
+.modal-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0 0.4rem;
+}
+
+.modal-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.6rem;
+    border-radius: 999px;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--t-text);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--t-border);
+}
+
+.modal-stat span { color: inherit; }
+.modal-stat i { color: var(--t-orange); }
+.modal-stat:nth-child(2) i { color: var(--t-pink); }
+.modal-stat:nth-child(3) i { color: var(--t-purple); }
+
+/* CARDS DE TECNOLOGIA (Java, Selenium, JUnit, etc) */
+.tech-stack-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.2rem;
+}
+
+.tech-card {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.4rem 1.6rem;
+    border-radius: 1.6rem;
+    border: 1px solid var(--t-border);
+    background: rgba(255, 255, 255, 0.03);
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 77, 141, 0.4);
+    background: rgba(255, 77, 141, 0.05);
+}
+
+.tech-card i {
+    flex-shrink: 0;
+    width: 4.6rem;
+    height: 4.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1.3rem;
+    font-size: 2.2rem;
+    color: var(--t-orange) !important;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tech-info strong {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--t-text);
+}
+
+.tech-info span {
+    font-size: 1.25rem;
+    color: var(--t-muted);
+}
+
+/* --- CORES ESPECÍFICAS DOS ÍCONES (SOBRESCREVE O CINZA ACIMA) --- */
+
+/* MODAL DEV (Java & Spring) */
+.tech-card.java i { color: #e67e22 !important; }   /* Laranja Java */
+.tech-card.spring i { color: #6DB33F !important; } /* Verde Spring */
+.tech-card.mysql i { color: #00758F !important; }  /* Azul MySQL */
+.tech-card.poo i { color: #9b59b6 !important; }    /* Roxo OO */
+.tech-card.api i { color: #2980b9 !important; }    /* Azul API */
+
+/* MODAL STUDENT (FATEC) */
+.tech-card.dev-academic i { color: #B22222 !important; }  /* Vermelho */
+.tech-card.eng-academic i { color: #d4d4d8 !important; }  /* Cinza claro (fundo escuro) */
+.tech-card.mgmt-academic i { color: #6c5ce7 !important; } /* Roxo */
+
+/* MODAL HELPDESK (Suporte) */
+.tech-card.analysis i { color: #e67e22 !important; }      /* Laranja */
+.tech-card.tickets i { color: #8e44ad !important; }       /* Roxo */
+.tech-card.tests-support i { color: #2ecc71 !important; } /* Verde */
+.tech-card.sql-support i { color: #F29111 !important; }   /* Laranja SQL */
+.tech-card.docs i { color: #1abc9c !important; }          /* Turquesa */
+
+/* MODAL QA */
+.tech-card.selenium i { color: #43B02A !important; }
+.tech-card.junit i { color: #C12127 !important; }
+
+
+/* CARDS DE CONCEITOS (Regressão, Caixa Preta, etc) */
+/* 4 cards por linha em telas largas; 2 em telas médias; 1 no celular */
+.concepts-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.4rem;
+}
+
+/* Grupos com só 2 cards (ex.: apoiadores com vídeo) dividem a largura ao meio */
+.concepts-container:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1199px) {
+    .concepts-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.concept-card {
+    padding: 2.2rem;
+    border-radius: 1.6rem;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(#18181c, #18181c) padding-box,
+        linear-gradient(var(--t-border), var(--t-border)) border-box;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.concept-card:hover {
+    transform: translateY(-3px);
+    background:
+        linear-gradient(var(--t-card-2), var(--t-card-2)) padding-box,
+        var(--t-grad) border-box;
+    box-shadow: 0 20px 40px -24px rgba(255, 77, 141, 0.5);
+}
+
+.concept-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--t-text);
+}
+
+.concept-card h4 span { color: inherit; }
+
+.concept-card h4 i {
+    flex-shrink: 0;
+    width: 3.4rem;
+    height: 3.4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    font-size: 1.5rem;
+    color: var(--t-orange);
+    background: rgba(255, 138, 61, 0.1);
+}
+
+.concept-card p {
+    font-size: 1.4rem;
+    line-height: 1.7;
+    color: var(--t-muted);
+}
+
+/* Galeria de Imagens dos Projetos */
+.modal-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+}
+
+.modal-gallery img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 1.4rem;
+    border: 1px solid var(--t-border);
+    background: #050506;
+    cursor: zoom-in;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.modal-gallery img:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: rgba(255, 77, 141, 0.5);
+    box-shadow: 0 18px 36px -18px rgba(255, 77, 141, 0.6);
+}
+
+/* Celular: modal ocupa quase a tela toda */
+@media (max-width: 640px) {
+    .modal-overlay { padding: 1rem; }
+
+    .modal-content {
+        max-height: 92vh;
+        padding: 3.2rem 2.2rem 2.8rem;
+        border-radius: 2rem;
+    }
+
+    .close-modal { margin: -1.6rem -1rem -2.4rem auto; }
+    .tech-stack-container { grid-template-columns: minmax(0, 1fr); }
+    .concepts-container,
+    .concepts-container:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
+}
+

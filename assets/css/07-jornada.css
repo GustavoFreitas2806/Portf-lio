@@ -1,0 +1,322 @@
+/* =========================================================================
+   6.1 JORNADA: LIGAÇÃO ENTRE "SOBRE MIM" E "TRAJETÓRIA"
+   Um fundo único para as duas seções + linha animada (desenhada no JS)
+========================================================================= */
+.journey { padding: 0; }
+
+/* As seções ficam transparentes: o fundo e as luzes vêm do .journey */
+.journey > #projects,
+.journey > #trajetoria {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    overflow: visible;
+    isolation: auto;
+}
+
+.journey > #projects { padding-bottom: 0; }
+
+.journey > #trajetoria {
+    padding-top: 0;
+    scroll-margin-top: 6rem;
+}
+
+/* Luzes surgem aos poucos no topo, emendando com o Inicial sem corte */
+.journey > .traj-bg {
+    -webkit-mask-image: linear-gradient(transparent, #000 5%);
+    mask-image: linear-gradient(transparent, #000 5%);
+}
+
+/* Grade sutil com fade só no começo e no fim da jornada */
+.journey > .traj-bg::after {
+    -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Luzes distribuídas ao longo das duas seções */
+.journey .orb-1 { top: 1%; left: -14rem; }
+.journey .orb-2 { top: 14%; right: -16rem; }
+.journey .orb-3 { top: 31%; bottom: auto; left: 30%; }
+.journey .orb-4 { width: 38rem; height: 38rem; background: var(--t-blue); top: 48%; left: -14rem; opacity: 0.16; }
+.journey .orb-5 { width: 40rem; height: 40rem; background: var(--t-orange); top: 66%; right: -14rem; opacity: 0.2; }
+.journey .orb-6 { width: 44rem; height: 44rem; background: var(--t-purple); top: 86%; left: 20%; opacity: 0.22; }
+
+/* --- Linha de ligação (SVG) --- */
+.jl-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.jl-path-base {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 2;
+}
+
+.jl-path-glow {
+    fill: none;
+    stroke: url(#jlGrad);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgba(255, 77, 141, 0.7));
+}
+
+.jl-start { fill: var(--t-orange); filter: drop-shadow(0 0 6px rgba(255, 138, 61, 0.9)); }
+
+.jl-spark {
+    fill: #fff;
+    opacity: 0;
+    filter: drop-shadow(0 0 5px #ff4d8d) drop-shadow(0 0 12px #ff4d8d);
+    transition: opacity 0.3s ease;
+}
+
+/* --- Ponto de ligação "Ver minha trajetória" --- */
+.journey-link {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    padding: 16rem 0 12rem;
+}
+
+.jl-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.jl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 2.4rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--t-card), var(--t-card)) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)) border-box;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--t-muted);
+    transition: color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.jl-pill i { color: var(--t-orange); }
+.jl-pill span { color: inherit; }
+
+.jl-arrow {
+    width: 3.8rem;
+    height: 3.8rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--t-border);
+    background: var(--t-card);
+    font-size: 1.3rem;
+    color: var(--t-pink);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.jl-node:hover .jl-pill { transform: translateY(-3px); color: #fff; }
+
+/* Acende quando a linha chega no ponto */
+.jl-node.is-lit .jl-pill {
+    color: var(--t-text);
+    background:
+        linear-gradient(var(--t-card-2), var(--t-card-2)) padding-box,
+        var(--t-grad) border-box;
+    box-shadow: 0 0 0 6px rgba(255, 77, 141, 0.08), 0 18px 40px -16px rgba(255, 77, 141, 0.75);
+}
+
+.jl-node.is-lit .jl-arrow {
+    border-color: rgba(255, 77, 141, 0.5);
+    box-shadow: 0 0 20px -4px rgba(255, 77, 141, 0.7);
+}
+
+/* Etiqueta da Trajetória acende quando a linha termina nela */
+.journey .traj-eyebrow {
+    transition: color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.journey .traj-eyebrow.is-lit {
+    color: var(--t-text);
+    border-color: rgba(255, 77, 141, 0.55);
+    box-shadow: 0 0 26px -6px rgba(255, 77, 141, 0.75);
+}
+
+@keyframes jlBounce {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 0.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .journey .orb-4 { animation: trajFloat 24s ease-in-out infinite alternate-reverse; }
+    .journey .orb-5 { animation: trajFloat 20s ease-in-out infinite alternate; }
+    .journey .orb-6 { animation: trajFloat 28s ease-in-out infinite alternate-reverse; }
+    .jl-arrow i { animation: jlBounce 1.6s ease-in-out infinite; }
+}
+
+@media (max-width: 900px) {
+    .journey-link { padding: 12rem 0 9rem; }
+}
+
+/* --- Responsivo da Trajetória --- */
+@media (max-width: 900px) {
+    #trajetoria,
+    #projects { padding: 10rem 5%; }
+
+    .xp-timeline::before,
+    .xp-timeline::after { left: 2.6rem; }
+
+    .xp-item {
+        grid-template-columns: 5.2rem minmax(0, 1fr);
+        column-gap: 1.6rem;
+    }
+
+    .xp-marker { grid-column: 1; margin-top: 2rem; }
+
+    .xp-item:nth-child(odd) .xp-card,
+    .xp-item:nth-child(even) .xp-card { grid-column: 2; }
+
+    .xp-item .xp-card::after { display: none; }
+
+    .edu-grid { grid-template-columns: minmax(0, 1fr); }
+
+    .traj-group-title { font-size: 2rem; }
+    .traj-group-title::before,
+    .traj-group-title::after { display: none; }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .xp-item:nth-child(odd) .xp-card { animation-name: trajRight; }
+        .xp-item.is-current .xp-card { animation-name: trajSpin, trajRight; }
+    }
+}
+
+@media (max-width: 480px) {
+    .xp-timeline::before,
+    .xp-timeline::after { left: 2.2rem; }
+
+    .xp-item { grid-template-columns: 4.4rem minmax(0, 1fr); column-gap: 1.2rem; }
+    .xp-marker { width: 4.4rem; height: 4.4rem; font-size: 1.5rem; }
+    .xp-card, .edu-card { padding: 2.2rem; }
+    .xp-role { font-size: 1.8rem; }
+    .traj-stat { min-width: 10rem; padding: 1.4rem 1.8rem; }
+    .traj-stat strong { font-size: 2.6rem; }
+    .edu-card::after { font-size: 6rem; }
+}
+
+/* TERMINAL ACADÊMICO (CRIATIVO) */
+.academic-terminal {
+    background-color: #121212;
+    border-radius: 10px;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-top: 4rem;
+    overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.academic-terminal:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(41, 128, 185, 0.3);
+}
+
+.terminal-header {
+    background-color: #2d2d2d;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #111;
+    position: relative;
+}
+
+.term-buttons {
+    display: flex;
+    gap: 8px;
+    position: absolute;
+    left: 15px;
+}
+
+.term-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.term-btn.close { background-color: #ff5f56; }
+.term-btn.min { background-color: #ffbd2e; }
+.term-btn.max { background-color: #27c93f; }
+
+.term-title {
+    width: 100%;
+    text-align: center;
+    color: #888;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.terminal-body {
+    padding: 2rem;
+    color: #e0e0e0;
+    font-size: 1.4rem;
+    line-height: 1.6;
+}
+
+.term-line {
+    margin-bottom: 0.5rem;
+}
+
+.term-line.mt-2 {
+    margin-top: 2rem;
+}
+
+.term-prompt {
+    color: #27c93f; 
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.term-command {
+    color: white;
+}
+
+.term-line.output {
+    color: #aaa;
+}
+
+.term-line.json {
+    margin-top: 1.5rem;
+    padding-left: 2rem;
+    border-left: 2px solid #555;
+    font-family: monospace;
+    white-space: pre-wrap; 
+    word-break: break-word; 
+}
+
+.json-key { color: #ff7b72; } 
+.json-string { color: #a5d6ff; } 
+
+.term-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background-color: #fff;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+

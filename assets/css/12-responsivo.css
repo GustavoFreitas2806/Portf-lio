@@ -1,0 +1,155 @@
+/* =========================================================================
+   11. MEDIA QUERIES E RESPONSIVIDADE
+========================================================================= */
+
+/* --- TABLETS E TELAS MÉDIAS (MAX 1024px) --- */
+@media (max-width: 1024px) {
+}
+
+/* --- DISPOSITIVOS MENORES (MAX 995px) --- */
+@media(max-width: 995px) {
+    /* Header & Nav */
+    header {
+        top: 1rem;
+        width: calc(100% - 2.4rem);
+        gap: 1rem;
+        padding: 0.8rem 0.8rem 0.8rem 1rem;
+        border-radius: 2.2rem;
+    }
+
+    header.scrolled { top: 0.8rem; }
+    header::after { left: 2rem; right: 2rem; }
+
+    .logo {
+        order: 1;
+    }
+
+    .language-selector {
+        order: 2;
+        margin-left: auto;
+    }
+
+    #menu-icon {
+        display: grid;
+        order: 3;
+    }
+
+    .lang-options {
+        width: 14rem;
+    }
+
+    /* Menu aberto: painel em vidro abaixo da barra */
+    nav {
+        position: absolute;
+        top: calc(100% + 1rem);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+        padding: 1rem;
+        border-radius: 2.2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(16, 16, 19, 0.96);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+    }
+
+    nav.active {
+        display: flex;
+        animation: fadeIn 0.3s ease;
+    }
+
+    nav a {
+        padding: 1.4rem 1.8rem;
+        font-size: 1.7rem;
+        border-radius: 1.4rem;
+    }
+
+    /* No celular o traço vira uma barra vertical à esquerda */
+    nav a::after {
+        left: 0.6rem;
+        top: 50%;
+        bottom: auto;
+        width: 3px;
+        height: 2rem;
+        margin: -1rem 0 0 0;
+        transform: scaleY(0);
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+        width: 3px;
+        margin-left: 0;
+        transform: scaleY(1);
+    }
+
+}
+
+/* --- MOBILE LANDSCAPE / FOOTER (MAX 900px) --- */
+@media (max-width: 900px) {
+    /* Footer */
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4rem;
+    }
+    
+    .footer-brand h2 {
+        font-size: 2.8rem;
+    }
+
+    .footer-social {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .social-grid {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .social-box {
+        flex: 1; 
+        height: 80px;
+    }
+
+    .footer-bottom {
+        flex-direction: column-reverse; 
+        gap: 1.5rem;
+        text-align: center;
+    }
+    
+    .api-email-btn {
+        width: 100%;
+        justify-content: space-between; 
+    }
+
+    .footer-info-right {
+        text-align: center;
+    }
+}
+
+/* --- MOBILE PORTRAIT (MAX 768px) --- */
+@media (max-width: 768px) {
+    /* Trajetória / Terminal */
+    .academic-terminal {
+        margin-top: 2rem;
+    }
+    
+    .terminal-body {
+        padding: 1.5rem;
+        font-size: 1.2rem; 
+    }
+    
+    .term-title {
+        font-size: 1rem;
+    }
+    
+    .term-line.json {
+        padding-left: 1rem; 
+    }
+
+}
