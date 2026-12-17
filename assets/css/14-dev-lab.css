@@ -1,0 +1,225 @@
+/* =========================================================================
+   14. DEV LAB (computador simulando o desenvolvimento de um site de compras)
+   Fica dentro do modal "Saiba mais" de Desenvolvedor (#modal-dev).
+   Reaproveita o computador, as janelas, o cursor e o painel do QA Lab
+   (13-qa-lab.css); aqui ficam só o editor de código, o terminal e o carrinho.
+   A animação é controlada por assets/js/modules/dev-lab.js.
+========================================================================= */
+.dk-icon-img.code { background: linear-gradient(135deg, #ff4d8d, #a259ff); }
+
+/* Ritmo mais rápido que o QA Lab (acompanha os tempos de dev-lab.js) */
+#dev-lab .pc-screen[data-state="boot"] .boot-bar i { animation-duration: 1.15s; }
+
+#dev-lab .lab-cursor {
+    transition:
+        left 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+        top 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.3s ease;
+}
+
+/* -------------------------------------------------------------------------
+   Janela do editor
+------------------------------------------------------------------------- */
+.win-editor { left: 1.5%; width: 58%; }
+
+.ed-tabs {
+    flex-shrink: 0;
+    display: flex;
+    overflow: hidden;
+    font-size: 0.8em;
+    background: #16161b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ed-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.5em 1em;
+    white-space: nowrap;
+    color: var(--t-muted);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ed-tab .fa-java { color: var(--t-orange); }
+.ed-tab .fa-js { color: #facc15; }
+
+.ed-tab.is-active {
+    color: var(--t-text);
+    background: #0b0b0e;
+    box-shadow: inset 0 2px 0 var(--t-pink);
+}
+
+.ed-code {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0.7em 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.88em;
+    line-height: 1.55;
+    background: #0b0b0e;
+}
+
+.ed-line { display: flex; white-space: pre; }
+
+.ed-ln {
+    flex-shrink: 0;
+    width: 2.8em;
+    padding-right: 1em;
+    text-align: right;
+    color: #4b4b57 !important;
+}
+
+/* Cada linha é "digitada" revelando os caracteres um a um (steps) */
+.ed-txt {
+    display: inline-block;
+    width: 0;
+    overflow: hidden;
+    white-space: pre;
+    vertical-align: top;
+    color: #e4e4e7 !important;
+}
+
+.ed-txt.is-typing {
+    border-right: 0.12em solid var(--t-pink);
+    animation: devType var(--d, 1s) steps(var(--n, 10)) forwards;
+}
+
+.ed-txt.is-done { width: auto; }
+
+@keyframes devType { to { width: calc(var(--n, 10) * 1ch); } }
+
+/* Destaque de sintaxe */
+.tk-k { color: #ff7ab6 !important; }   /* palavra-chave */
+.tk-t { color: #9fb0ff !important; }   /* tipo/classe */
+.tk-f { color: #fdba74 !important; }   /* função/método */
+.tk-s { color: #86efac !important; }   /* texto */
+.tk-c { color: #6b7280 !important; }   /* comentário */
+
+/* Terminal embaixo do editor */
+.ed-term {
+    flex-shrink: 0;
+    height: 34%;
+    display: flex;
+    flex-direction: column;
+    background: #08080b;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ed-term-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.35em 1em;
+    font-size: 0.72em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--t-muted) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ed-term-bar i { color: var(--t-pink); }
+
+#dev-lab .run-log {
+    gap: 0.35em;
+    padding: 0.6em 1em;
+    font-size: 0.85em;
+    background: transparent;
+}
+
+/* -------------------------------------------------------------------------
+   Navegador com a loja (abre por cima do editor, deixando o terminal à vista)
+------------------------------------------------------------------------- */
+#dev-lab .win-browser { left: 44%; right: 1.5%; top: 9%; }
+
+#dev-lab .br-url i { color: var(--t-blue); }
+
+.br-cart {
+    position: relative;
+    flex-shrink: 0;
+    padding: 0.3em 0.5em;
+    font-size: 1.1em;
+    color: #6d28d9 !important;
+}
+
+.br-cart-count {
+    position: absolute;
+    top: -0.25em;
+    right: -0.4em;
+    min-width: 1.35em;
+    height: 1.35em;
+    display: grid;
+    place-items: center;
+    padding: 0 0.25em;
+    border-radius: 1em;
+    font-size: 0.62em;
+    font-weight: 700;
+    color: #fff;
+    background: #9ca3af;
+    transition: background 0.3s ease;
+}
+
+.br-cart.is-filled .br-cart-count { background: var(--t-pink); }
+.br-cart.is-bump .br-cart-count { animation: devBump 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+
+@keyframes devBump {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.7); }
+    100% { transform: scale(1); }
+}
+
+.br-add {
+    margin-top: 0.3em;
+    padding: 0.4em;
+    border-radius: 0.5em;
+    text-align: center;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #fff !important;
+    background: linear-gradient(90deg, #ff8a3d, #ff4d8d);
+    transition: transform 0.15s ease, filter 0.15s ease, background 0.3s ease;
+}
+
+.br-add.is-hover { filter: brightness(1.1); }
+.br-add.is-pressed { transform: scale(0.95); filter: brightness(0.9); }
+.br-add.is-added { background: #22c55e; }
+
+/* Aviso "adicionado ao carrinho" */
+.br-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 1em;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0.55em 1em;
+    border-radius: 0.6em;
+    font-size: 0.85em;
+    white-space: nowrap;
+    color: #fff;
+    background: #1f1f2e;
+    box-shadow: 0 0.6em 1.4em -0.4em rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 1em);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+}
+
+.br-toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.br-toast i { color: #4ade80; }
+
+/* -------------------------------------------------------------------------
+   Tela estreita (celular): editor ocupa a tela; a loja abre por cima e o
+   terminal continua visível embaixo
+------------------------------------------------------------------------- */
+@container labscreen (max-width: 520px) {
+    #dev-lab .win-editor { left: 2%; right: 2%; width: auto; top: 2.5%; }
+    #dev-lab .win-browser { left: 2%; right: 2%; top: 2.5%; bottom: auto; height: 58%; }
+    #dev-lab .ed-term { height: 32%; }
+    .ed-code { font-size: 1.1em; }
+    .ed-tab { padding: 0.5em 0.7em; }
+}

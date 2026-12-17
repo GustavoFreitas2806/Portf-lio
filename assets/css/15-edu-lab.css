@@ -1,0 +1,299 @@
+/* =========================================================================
+   15. EDU LAB (formação contada como um repositório git)
+   Fica dentro do modal "Saiba mais" de Estudante de ADS (#modal-student).
+   Reaproveita o computador, as janelas, o terminal, o cursor e o painel do
+   QA Lab (13-qa-lab.css); aqui ficam o git graph, os ciclos e os diplomas.
+   A animação é controlada por assets/js/modules/edu-lab.js.
+========================================================================= */
+#edu-lab {
+    --etec: #ff8a3d;
+    --fatec: #a259ff;
+}
+
+.dk-icon-img.repo { background: linear-gradient(135deg, #f05133, #ff8a3d); }
+
+/* Ritmo igual ao do Dev Lab */
+#edu-lab .pc-screen[data-state="boot"] .boot-bar i { animation-duration: 1.15s; }
+
+#edu-lab .lab-cursor {
+    transition:
+        left 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+        top 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.3s ease;
+}
+
+/* -------------------------------------------------------------------------
+   Janelas
+------------------------------------------------------------------------- */
+.win-term { left: 1.5%; width: 38%; }
+.win-graph { left: 41%; right: 1.5%; z-index: 3; }
+
+.win-term .win-title i { color: var(--t-pink); }
+.win-graph .win-title i { color: #f05133; }
+
+/* -------------------------------------------------------------------------
+   Git graph da formação
+------------------------------------------------------------------------- */
+.gr-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0.9em 1.2em;
+    font-size: 1.2em;
+    background: #0b0b0e;
+}
+
+.gr-branches { display: flex; gap: 0.5em; }
+
+.gr-branch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.25em 0.75em;
+    border-radius: 1em;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75em;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--t-muted) !important;
+    opacity: 0.45;
+    transition: opacity 0.3s ease, border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.gr-branch.is-on { opacity: 1; }
+.gr-branch.etec.is-on { color: var(--etec) !important; border-color: var(--etec); background: rgba(255, 138, 61, 0.12); }
+.gr-branch.fatec.is-on { color: #c4a1ff !important; border-color: var(--fatec); background: rgba(162, 89, 255, 0.14); }
+
+.gr-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    margin: 0.9em 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Trilho do histórico + parte já "percorrida" (cresce com --h) */
+.gr-list::before,
+.gr-list::after {
+    content: '';
+    position: absolute;
+    left: calc(0.55em - 1px);
+    top: 0.6em;
+    width: 2px;
+    border-radius: 2px;
+}
+
+.gr-list::before { bottom: 0.6em; background: rgba(255, 255, 255, 0.08); }
+
+.gr-list::after {
+    height: var(--h, 0px); /* calculado em edu-lab.js até o último nó aceso */
+    background: linear-gradient(var(--etec), var(--t-pink) 45%, var(--fatec));
+    transition: height 0.45s ease;
+}
+
+.gr-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9em;
+    opacity: 0;
+    transform: translateX(-0.6em);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.gr-row.is-on { opacity: 1; transform: none; }
+
+.gr-node {
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+    margin-top: 0.12em;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1em;
+    color: #fff !important;
+    background: var(--c);
+    box-shadow: 0 0 0 0.25em color-mix(in srgb, var(--c) 22%, transparent);
+}
+
+.gr-node i { font-size: 0.55em; }
+
+.gr-row.etec { --c: var(--etec); }
+.gr-row.fatec { --c: var(--fatec); }
+
+/* Merge (conclusão do curso): nó maior com capelo, centralizado no trilho */
+.gr-row.is-merge .gr-node {
+    width: 1.7em;
+    height: 1.7em;
+    margin: -0.18em -0.3em 0;
+    background: linear-gradient(135deg, var(--c), var(--t-pink));
+    box-shadow: 0 0 1.2em color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+.gr-row.is-merge .gr-node i { font-size: 0.7em; }
+.gr-row.is-merge.is-on .gr-node { animation: labPop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both; transform: scale(0.3); }
+
+.gr-text { display: flex; flex-direction: column; gap: 0.15em; min-width: 0; }
+.gr-text b { font-size: 0.9em; font-weight: 600; color: var(--t-text) !important; }
+.gr-text small { font-size: 0.75em; color: var(--t-muted) !important; }
+.gr-row.is-merge .gr-text b { color: #fff !important; }
+
+/* Ciclos da FATEC enchendo um a um */
+.gr-cycles { display: flex; gap: 0.25em; margin: 0.25em 0 0.1em; }
+
+.gr-cycles i {
+    width: 1.8em;
+    height: 0.45em;
+    border-radius: 0.3em;
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gr-cycles i.is-on {
+    background: linear-gradient(90deg, var(--fatec), var(--t-pink));
+    box-shadow: 0 0 0.6em rgba(162, 89, 255, 0.6);
+}
+
+/* -------------------------------------------------------------------------
+   Janela final: os dois diplomas
+------------------------------------------------------------------------- */
+.win-diploma {
+    left: 12%;
+    right: 12%;
+    top: 7%;
+    bottom: calc(2.8em + 7%);
+    z-index: 8;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7em;
+    padding: 1.2em;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 77, 141, 0.3), transparent 60%),
+        #121216;
+    border-color: rgba(255, 138, 61, 0.45);
+}
+
+.dp-cap {
+    width: 3.4em;
+    height: 3.4em;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1.3em;
+    color: #fff !important;
+    background: var(--t-grad);
+    box-shadow: 0 0 2.4em rgba(255, 77, 141, 0.6);
+    transform: scale(0.3);
+}
+
+.win-diploma.is-open .dp-cap { animation: labPop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.1s forwards; }
+
+.dp-title { font-size: 1.6em; font-weight: 600; color: #fff !important; }
+
+.dp-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8em;
+    width: 92%;
+}
+
+/* Diploma: papel claro com moldura dupla e selo da instituição */
+.dp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    padding: 1.6em 0.9em 0.9em;
+    border-radius: 0.6em;
+    color: #1f1f2e !important;
+    background: #fbf7ef;
+    border: 3px double color-mix(in srgb, var(--c) 70%, #b08d57);
+    box-shadow: 0 0.8em 1.6em -0.6em rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transform: translateY(1em) rotate(-2deg);
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.dp-card.etec { --c: var(--etec); }
+.dp-card.fatec { --c: var(--fatec); transition-delay: 0.25s; }
+.win-diploma.is-open .dp-card { opacity: 1; transform: none; }
+.win-diploma.is-open .dp-card.etec { transform: rotate(-1.5deg); }
+.win-diploma.is-open .dp-card.fatec { transform: rotate(1.5deg); }
+
+.dp-seal {
+    position: absolute;
+    top: -0.9em;
+    width: 1.9em;
+    height: 1.9em;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.95em;
+    color: #fff !important;
+    background: var(--c);
+    box-shadow: 0 0 0 0.2em #fbf7ef;
+}
+
+.dp-card b { font-size: 0.82em; line-height: 1.3; color: #1f1f2e !important; }
+.dp-card small { font-size: 0.72em; letter-spacing: 0.08em; color: #6b7280 !important; }
+
+/* Confete */
+.dp-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+.dp-confetti i {
+    position: absolute;
+    top: -1em;
+    width: 0.5em;
+    height: 0.8em;
+    border-radius: 0.1em;
+    opacity: 0;
+    background: var(--t-pink);
+}
+
+.dp-confetti i:nth-child(3n + 1) { background: var(--t-orange); }
+.dp-confetti i:nth-child(3n + 2) { background: var(--t-purple); }
+.dp-confetti i:nth-child(4n) { background: #4ade80; width: 0.4em; height: 0.4em; border-radius: 50%; }
+
+.dp-confetti i:nth-child(1)  { left: 6%;  animation-delay: 0.05s; }
+.dp-confetti i:nth-child(2)  { left: 13%; animation-delay: 0.35s; }
+.dp-confetti i:nth-child(3)  { left: 20%; animation-delay: 0.15s; }
+.dp-confetti i:nth-child(4)  { left: 27%; animation-delay: 0.5s; }
+.dp-confetti i:nth-child(5)  { left: 34%; animation-delay: 0.1s; }
+.dp-confetti i:nth-child(6)  { left: 41%; animation-delay: 0.4s; }
+.dp-confetti i:nth-child(7)  { left: 48%; animation-delay: 0.2s; }
+.dp-confetti i:nth-child(8)  { left: 55%; animation-delay: 0.55s; }
+.dp-confetti i:nth-child(9)  { left: 62%; animation-delay: 0.0s; }
+.dp-confetti i:nth-child(10) { left: 69%; animation-delay: 0.3s; }
+.dp-confetti i:nth-child(11) { left: 76%; animation-delay: 0.45s; }
+.dp-confetti i:nth-child(12) { left: 83%; animation-delay: 0.12s; }
+.dp-confetti i:nth-child(13) { left: 90%; animation-delay: 0.38s; }
+.dp-confetti i:nth-child(14) { left: 96%; animation-delay: 0.25s; }
+
+.win-diploma.is-open .dp-confetti i { animation-name: eduConfetti; animation-duration: 2.2s; animation-timing-function: ease-in; animation-fill-mode: forwards; }
+
+@keyframes eduConfetti {
+    0%   { opacity: 1; transform: translateY(0) rotate(0); }
+    100% { opacity: 0; transform: translateY(26em) rotate(540deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dp-confetti { display: none; }
+}
+
+/* -------------------------------------------------------------------------
+   Tela estreita (celular): histórico em cima, terminal embaixo
+------------------------------------------------------------------------- */
+@container labscreen (max-width: 520px) {
+    #edu-lab .win-graph { left: 2%; right: 2%; top: 2.5%; bottom: auto; height: 64%; }
+    #edu-lab .win-term { left: 2%; right: 2%; width: auto; top: auto; bottom: calc(2.8em + 2%); height: 24%; }
+    #edu-lab .run-log { justify-content: flex-end; }
+    .gr-body { font-size: 1em; }
+    .gr-list { gap: 0.45em; }
+    .win-diploma { left: 3%; right: 3%; top: 4%; bottom: calc(2.8em + 4%); }
+    .dp-title { font-size: 1.3em; }
+}

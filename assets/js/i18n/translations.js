@@ -76,7 +76,7 @@ const translations = {
         "qa_type_func_desc": "Verificação dos requisitos de negócio e histórias de usuário, simulando a interação real (cliques, preenchimentos e navegação) para assegurar que o software faz o que deve fazer.",
 
         // --- MODAL: DESENVOLVEDOR ---
-        "modal_dev_titulo": "Portfólio: Desenvolvedor Java Backend",
+        "modal_dev_titulo": "Portfólio: Desenvolvedor Full-Stack",
         "modal_dev_desc": "Desenvolvimento Full-Stack com foco na linguagem <strong>Java</strong>. Conhecimento dos fundamentos da linguagem e do paradigma de <strong>Orientação a Objetos</strong>. Capacidade de criar aplicações que consomem APIs externas, manipulam estruturas de dados complexas e realizam tratamento robusto de exceções e arquivos.",
         "dev_sec_stack": "Stack Tecnológica",
         "dev_tech_java": "Linguagem Base",
@@ -104,10 +104,10 @@ const translations = {
 
         // --- MODAL: ESTUDANTE ---
         "modal_student_titulo": "Portfólio: Estudante de ADS",
-        "modal_student_desc": "Graduando em <strong>Análise e Desenvolvimento de Sistemas</strong> pela FATEC Rubens Lara. Formação focada em analisar, projetar, documentar, testar e implantar sistemas computacionais. O curso une raciocínio lógico, metodologias de projetos e linguagens de programação para criar soluções robustas e seguras.",
+        "modal_student_desc": "Formado em <strong>Análise e Desenvolvimento de Sistemas</strong> pela FATEC Rubens Lara. Formação focada em analisar, projetar, documentar, testar e implantar sistemas computacionais. O curso une raciocínio lógico, metodologias de projetos e linguagens de programação para criar soluções robustas e seguras.",
         "stu_stat_fatec": "FATEC Rubens Lara",
         "stu_stat_hours": "2.800 Horas",
-        "stu_stat_cycle": "6º Ciclo (Final)",
+        "stu_stat_cycle": "6 ciclos concluídos",
         "stu_sec_pilares": "Pilares da Formação",
         "stu_pilar_dev": "Desenvolvimento",
         "stu_pilar_dev_sub": "Lógica & POO",
@@ -213,6 +213,10 @@ const translations = {
         // --- DESTAQUE BENTO GRID ---
         "destaque_titulo": "Projeto em <em>Destaque</em>",
         "ml_texto": "Da teoria à prática",
+        "edu_lab_titulo": "Na prática: minha formação em versões",
+        "edu_lab_sub": "Do técnico à faculdade contado como um projeto: cada fase da formação é um branch, e cada conclusão vira um merge com diploma.",
+        "dev_lab_titulo": "Na prática: desenvolvendo um site de compras",
+        "dev_lab_sub": "Uma simulação do meu dia a dia: crio o carrinho de compras de uma loja virtual, do código Java até o botão funcionando no navegador.",
         "lab_titulo": "Na prática: um teste automatizado rodando",
         "lab_sub": "Uma simulação do meu dia a dia: o teste valida se o usuário precisa estar logado para acessar a área de pedidos de um marketplace.",
         "bento_tag_status": "Hackathon CPS & Oracle",
@@ -314,7 +318,7 @@ const translations = {
         "qa_type_func_desc": "Verification of business requirements and user stories, simulating real interaction (clicks, inputs, and navigation) to ensure the software does what it's supposed to do.",
 
         // --- MODAL: DESENVOLVEDOR ---
-        "modal_dev_titulo": "Portfolio: Java Backend Developer",
+        "modal_dev_titulo": "Portfolio: Full-Stack Developer",
         "modal_dev_desc": "Full-Stack Development with a focus on the <strong>Java</strong> language. Strong knowledge of language fundamentals and the <strong>Object-Oriented</strong> paradigm. Ability to create applications that consume external APIs, manipulate complex data structures, and perform robust exception and file handling.",
         "dev_sec_stack": "Tech Stack",
         "dev_tech_java": "Core Language",
@@ -342,10 +346,10 @@ const translations = {
 
         // --- MODAL: ESTUDANTE ---
         "modal_student_titulo": "Portfolio: Systems Analysis Student",
-        "modal_student_desc": "Undergraduate student in <strong>Systems Analysis and Development</strong> at FATEC Rubens Lara. Education focused on analyzing, designing, documenting, testing, and deploying computer systems. The course combines logical reasoning, project methodologies, and programming languages to create robust and secure solutions.",
+        "modal_student_desc": "Graduated in <strong>Systems Analysis and Development</strong> from FATEC Rubens Lara. Education focused on analyzing, designing, documenting, testing, and deploying computer systems. The course combines logical reasoning, project methodologies, and programming languages to create robust and secure solutions.",
         "stu_stat_fatec": "FATEC Rubens Lara",
         "stu_stat_hours": "2,800 Hours",
-        "stu_stat_cycle": "6th Cycle (Final)",
+        "stu_stat_cycle": "6 cycles completed",
         "stu_sec_pilares": "Educational Pillars",
         "stu_pilar_dev": "Development",
         "stu_pilar_dev_sub": "Logic & OOP",
@@ -451,6 +455,10 @@ const translations = {
         // --- DESTAQUE BENTO GRID ---
         "destaque_titulo": "Project <em>Spotlight</em>",
         "ml_texto": "From theory to practice",
+        "edu_lab_titulo": "In practice: my education, version by version",
+        "edu_lab_sub": "From technical school to college told as a project: each stage is a branch, and each graduation becomes a merge with a diploma.",
+        "dev_lab_titulo": "In practice: building an online store",
+        "dev_lab_sub": "A simulation of my day-to-day work: I build the shopping cart of an online store, from the Java code to the button working in the browser.",
         "lab_titulo": "In practice: an automated test running",
         "lab_sub": "A simulation of my day-to-day work: the test checks that users must be signed in to access the orders area of a marketplace.",
         "bento_tag_status": "Hackathon CPS & Oracle",

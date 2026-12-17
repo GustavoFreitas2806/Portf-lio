@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="assets/css/10-footer.css" />
   <link rel="stylesheet" href="assets/css/11-lightbox.css" />
   <link rel="stylesheet" href="assets/css/13-qa-lab.css" />
+  <link rel="stylesheet" href="assets/css/14-dev-lab.css" />
+  <link rel="stylesheet" href="assets/css/15-edu-lab.css" />
   <link rel="stylesheet" href="assets/css/12-responsivo.css" />
 
   <link rel="icon" href="assets/img/perfil/eu-ios.png" type="image/png">
@@ -1070,7 +1072,7 @@
       <span class="close-modal">&times;</span>
 
       <h1 class="modal-header-styled" data-lang="modal_dev_titulo">
-        Portfólio: Desenvolvedor Java Full-Stack
+        Portfólio: Desenvolvedor Full-Stack
       </h1>
 
       <p class="modal-intro" data-lang="modal_dev_desc">
@@ -1078,6 +1080,169 @@
         linguagem e do paradigma de <strong>Orientação a Objetos</strong>. Capacidade de criar aplicações que consomem
         APIs externas, manipulam estruturas de dados complexas e realizam tratamento robusto de exceções e arquivos.
       </p>
+
+      <!-- ===== DEV LAB: computador simulando o desenvolvimento de um site de compras (assets/js/modules/dev-lab.js) ===== -->
+      <h3 class="modal-section-title">
+        <i class="fas fa-laptop-code"></i> <span data-lang="dev_lab_titulo">Na prática: desenvolvendo um site de compras</span>
+      </h3>
+      <p class="modal-lab-sub" data-lang="dev_lab_sub">Uma simulação do meu dia a dia: crio o carrinho de compras de
+        uma loja virtual, do código Java até o botão funcionando no navegador.</p>
+
+      <div class="dev-lab modal-lab" id="dev-lab">
+        <div class="lab-grid">
+
+          <!-- ===== COMPUTADOR ===== -->
+          <div class="lab-stage">
+            <div class="pc">
+              <div class="pc-monitor">
+                <div class="pc-screen" data-state="off">
+
+                  <!-- Área de trabalho (fica por baixo das telas de desligado/boot) -->
+                  <div class="scr-desktop">
+                    <span class="dk-watermark" aria-hidden="true">DEV OS</span>
+
+                    <div class="dk-icons">
+                      <div class="dk-icon" data-app="editor">
+                        <span class="dk-icon-img code"><i class="fas fa-code"></i></span>
+                        <span class="dk-icon-label" data-lab="icon_editor">Editor</span>
+                      </div>
+                      <div class="dk-icon" data-app="browser">
+                        <span class="dk-icon-img browser"><i class="fas fa-globe"></i></span>
+                        <span class="dk-icon-label" data-lab="icon_browser">Navegador</span>
+                      </div>
+                      <div class="dk-icon" data-app="files">
+                        <span class="dk-icon-img files"><i class="fas fa-folder"></i></span>
+                        <span class="dk-icon-label" data-lab="icon_files">Projetos</span>
+                      </div>
+                    </div>
+
+                    <!-- Janela: editor de código + terminal -->
+                    <div class="win win-editor">
+                      <div class="win-bar">
+                        <span class="win-dots"><i></i><i></i><i></i></span>
+                        <span class="win-title"><i class="fas fa-code"></i> shopdev</span>
+                      </div>
+                      <div class="ed-tabs">
+                        <span class="ed-tab" data-file="produto"><i class="fab fa-java"></i> Produto.java</span>
+                        <span class="ed-tab" data-file="carrinho"><i class="fab fa-java"></i> Carrinho.java</span>
+                        <span class="ed-tab" data-file="front"><i class="fab fa-js"></i> carrinho.js</span>
+                      </div>
+                      <div class="ed-code"></div>
+                      <div class="ed-term">
+                        <span class="ed-term-bar"><i class="fas fa-terminal"></i> <span data-lab="term_title">Terminal</span></span>
+                        <div class="run-log" aria-live="polite"></div>
+                      </div>
+                    </div>
+
+                    <!-- Janela: navegador com a loja rodando localmente -->
+                    <div class="win win-browser">
+                      <div class="win-bar">
+                        <span class="win-dots"><i></i><i></i><i></i></span>
+                        <span class="br-url"><i class="fas fa-circle-info"></i> <span class="br-url-text">localhost:8080</span></span>
+                      </div>
+
+                      <div class="br-header">
+                        <span class="br-logo"><i class="fas fa-bag-shopping"></i> ShopDev</span>
+                        <span class="br-search"><i class="fas fa-search"></i> <span data-lab="br_search">Buscar produtos...</span></span>
+                        <span class="br-cart"><i class="fas fa-cart-shopping"></i><b class="br-cart-count">0</b></span>
+                      </div>
+
+                      <div class="br-body">
+                        <div class="view is-on">
+                          <div class="br-banner">
+                            <div>
+                              <strong data-lab="home_title">Novidades da loja</strong>
+                              <span data-lab="home_sub">Frete grátis acima de R$ 199</span>
+                            </div>
+                            <i class="fas fa-truck-fast"></i>
+                          </div>
+                          <div class="br-products">
+                            <div class="br-product"><span class="pi p1"><i class="fas fa-headphones"></i></span><span data-lab="prod_1">Fone Bluetooth</span><b>R$ 199</b><span class="br-add" data-lab="btn_add">Adicionar</span></div>
+                            <div class="br-product"><span class="pi p2"><i class="fas fa-keyboard"></i></span><span data-lab="prod_2">Teclado Mecânico</span><b>R$ 349</b><span class="br-add br-add-target" data-lab="btn_add">Adicionar</span></div>
+                            <div class="br-product"><span class="pi p3"><i class="fas fa-computer-mouse"></i></span><span data-lab="prod_3">Mouse Gamer</span><b>R$ 129</b><span class="br-add" data-lab="btn_add">Adicionar</span></div>
+                          </div>
+                        </div>
+
+                        <p class="br-toast"><i class="fas fa-cart-plus"></i> <span data-lab="toast">Teclado Mecânico adicionado ao carrinho</span></p>
+
+                        <!-- Resultado final -->
+                        <div class="br-check">
+                          <span class="check-circle"><i class="fas fa-check"></i></span>
+                          <strong data-lab="check_title">Funcionalidade entregue</strong>
+                          <span data-lab="check_sub">Carrinho funcionando do back-end ao front-end</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="dk-taskbar">
+                      <span class="tb-start"><img src="assets/img/perfil/eu-ios.png" alt="" /></span>
+                      <span class="tb-app" data-app="editor"><i class="fas fa-code"></i></span>
+                      <span class="tb-app" data-app="browser"><i class="fas fa-globe"></i></span>
+                      <span class="tb-clock">09:41</span>
+                    </div>
+
+                    <!-- Cursor do desenvolvedor -->
+                    <span class="lab-cursor" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.4 L11.6 22 L14.6 20.7 L11.7 14.2 L18 14.2 Z" /></svg>
+                    </span>
+                  </div>
+
+                  <!-- Tela: inicializando -->
+                  <div class="scr-boot">
+                    <span class="boot-logo"><i class="fas fa-code"></i></span>
+                    <strong>DEV OS</strong>
+                    <span class="boot-bar"><i></i></span>
+                    <span class="boot-text" data-lab="boot">Iniciando...</span>
+                  </div>
+
+                  <!-- Tela: desligado -->
+                  <button type="button" class="scr-off">
+                    <span class="off-power"><i class="fas fa-power-off"></i></span>
+                    <span data-lab="off_hint">Clique para ligar e começar a programar</span>
+                  </button>
+
+                </div>
+                <span class="pc-glare" aria-hidden="true"></span>
+                <span class="pc-led" aria-hidden="true"></span>
+              </div>
+              <div class="pc-neck"></div>
+              <div class="pc-base"></div>
+            </div>
+            <div class="pc-shadow" aria-hidden="true"></div>
+          </div>
+
+          <!-- ===== FUNCIONALIDADE EM DESENVOLVIMENTO ===== -->
+          <aside class="xp-card lab-panel">
+            <div class="lab-panel-top">
+              <span class="feat-label" data-lab="panel_label">Em desenvolvimento</span>
+              <span class="lab-status" data-status="idle"><span class="lab-status-dot"></span><span class="lab-status-text" data-lab="status_idle">Aguardando</span></span>
+            </div>
+            <h3 class="lab-panel-title" data-lab="panel_title">Carrinho de compras</h3>
+
+            <ol class="lab-steps">
+              <li class="lab-step" data-step="1"><span class="ls-icon"></span><span class="ls-text"><b data-lab="k1">Modelar</b> <span data-lab="s1">a classe Produto (POO)</span></span></li>
+              <li class="lab-step" data-step="2"><span class="ls-icon"></span><span class="ls-text"><b data-lab="k2">Criar</b> <span data-lab="s2">o Carrinho com lista e validação</span></span></li>
+              <li class="lab-step" data-step="3"><span class="ls-icon"></span><span class="ls-text"><b data-lab="k3">Integrar</b> <span data-lab="s3">o front-end com a API (JSON)</span></span></li>
+              <li class="lab-step" data-step="4"><span class="ls-icon"></span><span class="ls-text"><b data-lab="k4">Compilar</b> <span data-lab="s4">e subir o servidor</span></span></li>
+              <li class="lab-step" data-step="5"><span class="ls-icon"></span><span class="ls-text"><b data-lab="k5">Validar</b> <span data-lab="s5">o botão “Adicionar” no navegador</span></span></li>
+            </ol>
+
+            <div class="lab-progress"><i></i></div>
+
+            <ul class="feat-tech lab-tech">
+              <li><i class="fab fa-java"></i> Java</li>
+              <li><i class="fas fa-cubes"></i> POO</li>
+              <li><i class="fab fa-js"></i> JavaScript</li>
+              <li><i class="fas fa-exchange-alt"></i> APIs & JSON</li>
+            </ul>
+
+            <button type="button" class="hero-btn primary lab-run">
+              <i class="fas fa-play"></i> <span class="lab-run-text" data-lab="btn_run">Começar a programar</span>
+            </button>
+          </aside>
+
+        </div>
+      </div>
 
       <h3 class="modal-section-title">
         <i class="fas fa-layer-group"></i> <span data-lang="dev_sec_stack">Stack Tecnológica</span>
@@ -1197,7 +1362,7 @@
       </h1>
 
       <p class="modal-intro" data-lang="modal_student_desc">
-        Graduando em <strong>Análise e Desenvolvimento de Sistemas</strong> pela FATEC Rubens Lara. Formação focada em
+        Formado em <strong>Análise e Desenvolvimento de Sistemas</strong> pela FATEC Rubens Lara. Formação focada em
         analisar, projetar, documentar, testar e implantar sistemas computacionais. O curso une raciocínio lógico,
         metodologias de projetos e linguagens de programação para criar soluções robustas e seguras.
       </p>
@@ -1210,7 +1375,162 @@
           <i class="fas fa-clock"></i> <span data-lang="stu_stat_hours">2.800 Horas</span>
         </div>
         <div class="modal-stat">
-          <i class="fas fa-graduation-cap"></i> <span data-lang="stu_stat_cycle">6º Ciclo (Final)</span>
+          <i class="fas fa-graduation-cap"></i> <span data-lang="stu_stat_cycle">6 ciclos concluídos</span>
+        </div>
+      </div>
+
+      <!-- ===== EDU LAB: a formação contada como um repositório git (assets/js/modules/edu-lab.js) ===== -->
+      <h3 class="modal-section-title">
+        <i class="fas fa-code-branch"></i> <span data-lang="edu_lab_titulo">Na prática: minha formação em versões</span>
+      </h3>
+      <p class="modal-lab-sub" data-lang="edu_lab_sub">Do técnico à faculdade contado como um projeto: cada fase da
+        formação é um branch, e cada conclusão vira um merge com diploma.</p>
+
+      <div class="edu-lab modal-lab" id="edu-lab">
+        <div class="lab-grid">
+
+          <!-- ===== COMPUTADOR ===== -->
+          <div class="lab-stage">
+            <div class="pc">
+              <div class="pc-monitor">
+                <div class="pc-screen" data-state="off">
+
+                  <!-- Área de trabalho (fica por baixo das telas de desligado/boot) -->
+                  <div class="scr-desktop">
+                    <span class="dk-watermark" aria-hidden="true">ADS OS</span>
+
+                    <div class="dk-icons">
+                      <div class="dk-icon" data-app="repo">
+                        <span class="dk-icon-img repo"><i class="fab fa-git-alt"></i></span>
+                        <span class="dk-icon-label">formacao.git</span>
+                      </div>
+                      <div class="dk-icon" data-app="browser">
+                        <span class="dk-icon-img browser"><i class="fas fa-globe"></i></span>
+                        <span class="dk-icon-label" data-lab="icon_browser">Navegador</span>
+                      </div>
+                      <div class="dk-icon" data-app="files">
+                        <span class="dk-icon-img files"><i class="fas fa-folder"></i></span>
+                        <span class="dk-icon-label" data-lab="icon_files">Projetos</span>
+                      </div>
+                    </div>
+
+                    <!-- Janela: terminal com os comandos git -->
+                    <div class="win win-term">
+                      <div class="win-bar">
+                        <span class="win-dots"><i></i><i></i><i></i></span>
+                        <span class="win-title"><i class="fas fa-terminal"></i> ~/formacao</span>
+                      </div>
+                      <div class="run-log" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Janela: linha do tempo em forma de git graph -->
+                    <div class="win win-graph">
+                      <div class="win-bar">
+                        <span class="win-dots"><i></i><i></i><i></i></span>
+                        <span class="win-title"><i class="fab fa-git-alt"></i> <span data-lab="graph_title">formacao.git · histórico</span></span>
+                      </div>
+                      <div class="gr-body">
+                        <div class="gr-branches">
+                          <span class="gr-branch etec"><i class="fas fa-code-branch"></i> etec</span>
+                          <span class="gr-branch fatec"><i class="fas fa-code-branch"></i> fatec</span>
+                        </div>
+                        <ol class="gr-list">
+                          <li class="gr-row etec"><span class="gr-node"></span><span class="gr-text"><b>ETEC Dra. Ruth Cardoso</b><small data-lab="r1">Início do Técnico · 2022</small></span></li>
+                          <li class="gr-row etec"><span class="gr-node"></span><span class="gr-text"><b data-lab="r2_t">Projetos em PHP, C# e MySQL</b><small data-lab="r2">Lógica e banco de dados</small></span></li>
+                          <li class="gr-row etec is-merge"><span class="gr-node"><i class="fas fa-graduation-cap"></i></span><span class="gr-text"><b data-lab="r3_t">Técnico em Desenvolvimento de Sistemas</b><small data-lab="r3">Formado · 2023</small></span></li>
+                          <li class="gr-row fatec"><span class="gr-node"></span><span class="gr-text"><b>FATEC Rubens Lara</b><small data-lab="r4">Início de ADS · 2023</small></span></li>
+                          <li class="gr-row fatec"><span class="gr-node"><i class="fas fa-trophy"></i></span><span class="gr-text"><b>Hackathon CPS & Oracle</b><small data-lab="r5">2º lugar · 2023</small></span></li>
+                          <li class="gr-row fatec"><span class="gr-node"></span><span class="gr-text"><b data-lab="r6_t">Ciclos concluídos</b><span class="gr-cycles"><i></i><i></i><i></i><i></i><i></i><i></i></span><small data-lab="r6">6 ciclos · 2.800 horas</small></span></li>
+                          <li class="gr-row fatec is-merge"><span class="gr-node"><i class="fas fa-graduation-cap"></i></span><span class="gr-text"><b data-lab="r7_t">Tecnólogo em ADS</b><small data-lab="r7">Formado · 2026</small></span></li>
+                        </ol>
+                      </div>
+                    </div>
+
+                    <!-- Janela: os dois diplomas (resultado final) -->
+                    <div class="win win-diploma">
+                      <div class="dp-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <span class="dp-cap"><i class="fas fa-graduation-cap"></i></span>
+                      <strong class="dp-title" data-lab="dp_title">Formado duas vezes!</strong>
+                      <div class="dp-cards">
+                        <div class="dp-card etec">
+                          <span class="dp-seal"><i class="fas fa-award"></i></span>
+                          <b data-lab="dp_etec">Técnico em Desenvolvimento de Sistemas</b>
+                          <small>ETEC · 2023</small>
+                        </div>
+                        <div class="dp-card fatec">
+                          <span class="dp-seal"><i class="fas fa-award"></i></span>
+                          <b data-lab="dp_fatec">Tecnólogo em Análise e Desenvolvimento de Sistemas</b>
+                          <small>FATEC · 2026</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="dk-taskbar">
+                      <span class="tb-start"><img src="assets/img/perfil/eu-ios.png" alt="" /></span>
+                      <span class="tb-app" data-app="repo"><i class="fab fa-git-alt"></i></span>
+                      <span class="tb-app" data-app="diploma"><i class="fas fa-graduation-cap"></i></span>
+                      <span class="tb-clock">09:41</span>
+                    </div>
+
+                    <span class="lab-cursor" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.4 L11.6 22 L14.6 20.7 L11.7 14.2 L18 14.2 Z" /></svg>
+                    </span>
+                  </div>
+
+                  <!-- Tela: inicializando -->
+                  <div class="scr-boot">
+                    <span class="boot-logo"><i class="fas fa-graduation-cap"></i></span>
+                    <strong>ADS OS</strong>
+                    <span class="boot-bar"><i></i></span>
+                    <span class="boot-text" data-lab="boot">Iniciando...</span>
+                  </div>
+
+                  <!-- Tela: desligado -->
+                  <button type="button" class="scr-off">
+                    <span class="off-power"><i class="fas fa-power-off"></i></span>
+                    <span data-lab="off_hint">Clique para ligar e ver a minha formação</span>
+                  </button>
+
+                </div>
+                <span class="pc-glare" aria-hidden="true"></span>
+                <span class="pc-led" aria-hidden="true"></span>
+              </div>
+              <div class="pc-neck"></div>
+              <div class="pc-base"></div>
+            </div>
+            <div class="pc-shadow" aria-hidden="true"></div>
+          </div>
+
+          <!-- ===== ETAPAS DA FORMAÇÃO ===== -->
+          <aside class="xp-card lab-panel">
+            <div class="lab-panel-top">
+              <span class="feat-label" data-lab="panel_label">Formação</span>
+              <span class="lab-status" data-status="idle"><span class="lab-status-dot"></span><span class="lab-status-text" data-lab="status_idle">Aguardando</span></span>
+            </div>
+            <h3 class="lab-panel-title" data-lab="panel_title">Do técnico à faculdade</h3>
+
+            <ol class="lab-steps">
+              <li class="lab-step" data-step="1"><span class="ls-icon"></span><span class="ls-text"><b>ETEC</b> <span data-lab="s1">Técnico em Desenvolvimento de Sistemas (2022)</span></span></li>
+              <li class="lab-step" data-step="2"><span class="ls-icon"></span><span class="ls-text"><b data-lab="k2">Diploma</b> <span data-lab="s2">de Técnico (2023)</span></span></li>
+              <li class="lab-step" data-step="3"><span class="ls-icon"></span><span class="ls-text"><b>FATEC</b> <span data-lab="s3">Análise e Desenvolvimento de Sistemas (2023)</span></span></li>
+              <li class="lab-step" data-step="4"><span class="ls-icon"></span><span class="ls-text"><b data-lab="k4">6 ciclos</b> <span data-lab="s4">e 2.800 horas, com Hackathon no caminho</span></span></li>
+              <li class="lab-step" data-step="5"><span class="ls-icon"></span><span class="ls-text"><b data-lab="k5">Diploma</b> <span data-lab="s5">de Tecnólogo em ADS (2026)</span></span></li>
+            </ol>
+
+            <div class="lab-progress"><i></i></div>
+
+            <ul class="feat-tech lab-tech">
+              <li><i class="fas fa-brain"></i> <span data-lab="c1">Lógica</span></li>
+              <li><i class="fas fa-database"></i> <span data-lab="c2">Banco de Dados</span></li>
+              <li><i class="fas fa-project-diagram"></i> <span data-lab="c3">Eng. de Software</span></li>
+              <li><i class="fas fa-users-cog"></i> <span data-lab="c4">Gestão de Projetos</span></li>
+            </ul>
+
+            <button type="button" class="hero-btn primary lab-run">
+              <i class="fas fa-play"></i> <span class="lab-run-text" data-lab="btn_run">Ver minha formação</span>
+            </button>
+          </aside>
+
         </div>
       </div>
 
@@ -1549,6 +1869,8 @@
   <script src="assets/js/modules/trajetoria.js"></script>
   <script src="assets/js/modules/journey.js"></script>
   <script src="assets/js/modules/qa-lab.js"></script>
+  <script src="assets/js/modules/dev-lab.js"></script>
+  <script src="assets/js/modules/edu-lab.js"></script>
   <script src="assets/js/modules/mural-link.js"></script>
 </body>
 
