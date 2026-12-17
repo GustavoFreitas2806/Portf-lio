@@ -1,6 +1,8 @@
 // ==========================================================
-// MURAL → DESTAQUE: cabo de dados entre as duas seções
-// O cabo nasce num ponto centralizado abaixo do mural, passa por
+// TRAJETÓRIA → MURAL → DESTAQUE: linha animada entre as seções
+// Entrada: nasce abaixo do conteúdo da Trajetória, passa por "Ver minhas
+// certificações" e acende a etiqueta do Mural.
+// Depois, o cabo nasce num ponto centralizado abaixo do mural, passa por
 // "Da teoria à prática" e desce pela lateral até a porta da galeria do
 // projeto em destaque. Tudo se preenche conforme a rolagem; quando o
 // cabo chega na galeria ela "liga" (classe .is-plugged no contêiner).
@@ -16,8 +18,19 @@
     const trunkBase = svg && svg.querySelector('#mlTrunkBase');
     const trunk = svg && svg.querySelector('#mlTrunk');
     const spark = svg && svg.querySelector('.ml-spark');
-    const start = svg && svg.querySelector('.ml-start');
-    const startRing = svg && svg.querySelector('.ml-start-ring');
+    const start = svg && svg.querySelector('.ml-main-start');
+    const startRing = svg && svg.querySelector('.ml-main-ring');
+    // Trecho de entrada: do fim da Trajetória até a etiqueta do Mural
+    const entryA = svg && svg.querySelector('#mlEntryA');
+    const entryBaseA = svg && svg.querySelector('#mlEntryBaseA');
+    const entryB = svg && svg.querySelector('#mlEntryB');
+    const entryBaseB = svg && svg.querySelector('#mlEntryBaseB');
+    const entryStart = svg && svg.querySelector('.ml-entry-start');
+    const entryRing = svg && svg.querySelector('.ml-entry-ring');
+    const traj = document.querySelector('#trajetoria');
+    const tmNode = wrap.querySelector('.tm-node');
+    const muralTarget = wrap.querySelector('#certificacoes .traj-eyebrow');
+    const hasEntry = !!(entryA && entryB && entryStart && traj && tmNode && muralTarget);
     const grid = wrap.querySelector('.cert-grid');
     const hint = wrap.querySelector('.mural-hint');
     const node = wrap.querySelector('.ml-node');
@@ -31,6 +44,9 @@
     // Cada cabo: { glow, len, y0, y1 } (y em coordenadas da página)
     let first = null;
     let main = null;
+    let inA = null;
+    let inB = null;
+    let tmNodeY = 0;
     let nodeY = 0;
     let ticking = false;
 
@@ -43,6 +59,22 @@
             e = e.offsetParent;
         }
         return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    }
+
+    // Posição de layout de um elemento fora do contêiner (ex.: a Trajetória),
+    // relativa a ele. Pode ser negativa: o SVG desenha para cima (overflow visível).
+    function pageXY(el) {
+        let x = 0, y = 0, e = el;
+        while (e) {
+            x += e.offsetLeft;
+            y += e.offsetTop;
+            e = e.offsetParent;
+        }
+        return { x, y };
+    }
+    function outside(el) {
+        const a = pageXY(el), b = pageXY(wrap);
+        return { x: a.x - b.x, y: a.y - b.y, w: el.offsetWidth, h: el.offsetHeight };
     }
 
     // Caminho com cantos arredondados a partir de pontos (segmentos retos)
@@ -104,9 +136,30 @@
 
         nodeY = wrapTop + n.y + n.h / 2;
 
+        // --- Entrada: nasce logo abaixo do conteúdo da Trajetória, passa por
+        //     "Ver minhas certificações" e termina na etiqueta do Mural
+        let gradTop = startY;
+        if (hasEntry) {
+            const tr = outside(traj);
+            const tn = pos(tmNode);
+            const mt = pos(muralTarget);
+            const ex = tn.x + tn.w / 2;
+            const contentEnd = tr.y + tr.h - parseFloat(getComputedStyle(traj).paddingBottom);
+            const ey = Math.min(contentEnd + 30, tn.y - 40);
+            [entryStart, entryRing].forEach((ci) => {
+                if (!ci) return;
+                ci.setAttribute('cx', ex);
+                ci.setAttribute('cy', ey);
+            });
+            inA = draw(entryBaseA, entryA, [[ex, ey], [ex, tn.y]], 16, wrapTop + ey, wrapTop + tn.y);
+            inB = draw(entryBaseB, entryB, [[ex, tn.y + tn.h], [ex, mt.y]], 16, wrapTop + tn.y + tn.h, wrapTop + mt.y);
+            tmNodeY = wrapTop + tn.y + tn.h / 2;
+            gradTop = ey;
+        }
+
         svg.setAttribute('width', wrap.offsetWidth);
         svg.setAttribute('height', wrap.offsetHeight);
-        grad.setAttribute('y1', startY);
+        grad.setAttribute('y1', gradTop);
         grad.setAttribute('y2', portY);
 
         update();
@@ -124,6 +177,20 @@
         // A "ponta" do cabo acompanha 62% da altura da tela
         const tip = window.scrollY + window.innerHeight * 0.62;
         let sparkPoint = null;
+
+        // Entrada (Trajetória → Mural)
+        if (inA && inB) {
+            [[inA, entryA], [inB, entryB]].forEach(([cable, el]) => {
+                const p = progressOf(cable, tip);
+                el.style.strokeDashoffset = `${cable.len * (1 - p)}`;
+                if (p > 0 && p < 1 && !sparkPoint) sparkPoint = el.getPointAtLength(cable.len * p);
+            });
+            const entryOn = reduceMotion.matches || tip >= inA.y0;
+            entryStart.classList.toggle('is-on', entryOn);
+            if (entryRing) entryRing.classList.toggle('is-on', entryOn);
+            tmNode.classList.toggle('is-lit', reduceMotion.matches || tip >= tmNodeY);
+            muralTarget.classList.toggle('is-lit', progressOf(inB, tip) >= 1);
+        }
 
         const fp = progressOf(first, tip);
         startCable.style.strokeDashoffset = `${first.len * (1 - fp)}`;
@@ -166,6 +233,7 @@
         const ro = new ResizeObserver(() => requestAnimationFrame(build));
         ro.observe(wrap);
         ro.observe(grid);
+        if (traj) ro.observe(traj); // "Ver mais" da Trajetória no celular muda a altura
     }
 
     build();

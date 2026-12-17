@@ -213,6 +213,7 @@ const translations = {
         // --- DESTAQUE BENTO GRID ---
         "destaque_titulo": "Projeto em <em>Destaque</em>",
         "ml_texto": "Da teoria à prática",
+        "tm_texto": "Ver minhas certificações",
         "edu_lab_titulo": "Na prática: minha formação em versões",
         "edu_lab_sub": "Do técnico à faculdade contado como um projeto: cada fase da formação é um branch, e cada conclusão vira um merge com diploma.",
         "dev_lab_titulo": "Na prática: desenvolvendo um site de compras",
@@ -455,6 +456,7 @@ const translations = {
         // --- DESTAQUE BENTO GRID ---
         "destaque_titulo": "Project <em>Spotlight</em>",
         "ml_texto": "From theory to practice",
+        "tm_texto": "See my certifications",
         "edu_lab_titulo": "In practice: my education, version by version",
         "edu_lab_sub": "From technical school to college told as a project: each stage is a branch, and each graduation becomes a merge with a diploma.",
         "dev_lab_titulo": "In practice: building an online store",

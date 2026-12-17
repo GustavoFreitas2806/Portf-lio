@@ -400,8 +400,23 @@
     background: var(--t-bg);
 }
 
-/* O espaço entre as duas seções fica com o ponto de ligação */
-.mural-feat > #certificacoes { padding-bottom: 4rem; }
+/* O espaço entre as seções fica com os pontos de ligação */
+.mural-feat > #certificacoes { padding-top: 5rem; padding-bottom: 4rem; }
+
+/* Ponto "Ver minhas certificações" (entre a Trajetória e o Mural) */
+.mural-link.tm-link { padding: 3rem 0 0; }
+.tm-node .jl-pill i { color: var(--t-orange); }
+
+/* Etiqueta do Mural acende quando a linha vinda da Trajetória chega nela */
+.mural-feat .traj-eyebrow {
+    transition: color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.mural-feat #certificacoes .traj-eyebrow.is-lit {
+    color: var(--t-text);
+    border-color: rgba(255, 77, 141, 0.55);
+    box-shadow: 0 0 26px -6px rgba(255, 77, 141, 0.75);
+}
 .mural-feat > #destaque { padding-top: 2rem; }
 
 .ml-svg {
