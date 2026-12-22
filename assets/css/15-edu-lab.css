@@ -1,16 +1,18 @@
 /* =========================================================================
-   15. EDU LAB (formação contada como um repositório git)
+   15. EDU LAB (formação contada como uma rota de GPS)
    Fica dentro do modal "Saiba mais" de Estudante de ADS (#modal-student).
-   Reaproveita o computador, as janelas, o terminal, o cursor e o painel do
-   QA Lab (13-qa-lab.css); aqui ficam o git graph, os ciclos e os diplomas.
+   Reaproveita o computador, as janelas, o cursor e o painel do QA Lab
+   (13-qa-lab.css); aqui ficam o mapa, a rota, os pontos e a chegada.
+   O mapa é ilustrativo (formas simples), não é um mapa real.
    A animação é controlada por assets/js/modules/edu-lab.js.
 ========================================================================= */
 #edu-lab {
     --etec: #ff8a3d;
     --fatec: #a259ff;
+    --gold: #f5b301;
 }
 
-.dk-icon-img.repo { background: linear-gradient(135deg, #f05133, #ff8a3d); }
+.dk-icon-img.maps { background: linear-gradient(135deg, #34d399, #3b82f6); }
 
 /* Ritmo igual ao do Dev Lab */
 #edu-lab .pc-screen[data-state="boot"] .boot-bar i { animation-duration: 1.15s; }
@@ -23,163 +25,447 @@
 }
 
 /* -------------------------------------------------------------------------
-   Janelas
+   Janela do app de mapas
 ------------------------------------------------------------------------- */
-.win-term { left: 1.5%; width: 38%; }
-.win-graph { left: 41%; right: 1.5%; z-index: 3; }
+.win-map { left: 1.5%; right: 1.5%; z-index: 3; }
+.win-map .win-title i { color: #34d399; }
 
-.win-term .win-title i { color: var(--t-pink); }
-.win-graph .win-title i { color: #f05133; }
-
-/* -------------------------------------------------------------------------
-   Git graph da formação
-------------------------------------------------------------------------- */
-.gr-body {
+.mp-body {
     flex: 1;
     min-height: 0;
-    overflow: hidden;
-    padding: 0.9em 1.2em;
-    font-size: 1.2em;
-    background: #0b0b0e;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30%;
 }
 
-.gr-branches { display: flex; gap: 0.5em; }
-
-.gr-branch {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    padding: 0.25em 0.75em;
-    border-radius: 1em;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.75em;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: var(--t-muted) !important;
-    opacity: 0.45;
-    transition: opacity 0.3s ease, border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
-}
-
-.gr-branch.is-on { opacity: 1; }
-.gr-branch.etec.is-on { color: var(--etec) !important; border-color: var(--etec); background: rgba(255, 138, 61, 0.12); }
-.gr-branch.fatec.is-on { color: #c4a1ff !important; border-color: var(--fatec); background: rgba(162, 89, 255, 0.14); }
-
-.gr-list {
+/* --- Mapa --- */
+.mp-map {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6em;
-    margin: 0.9em 0 0;
-    padding: 0;
-    list-style: none;
+    overflow: hidden;
+    background: #0c1a2b;
 }
 
-/* Trilho do histórico + parte já "percorrida" (cresce com --h) */
-.gr-list::before,
-.gr-list::after {
+.mp-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.mp-sea { fill: #0c1a2b; }
+.mp-land { fill: #16161d; stroke: #262631; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+.mp-street {
+    fill: none;
+    stroke: #1f1f29;
+    stroke-width: 5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.mp-border {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 1;
+    stroke-dasharray: 4 6;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Rota planejada (tracejada) e rota percorrida (gradiente) */
+.mp-route-base,
+.mp-route {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.mp-route-base {
+    stroke: rgba(255, 255, 255, 0.28);
+    stroke-width: 3;
+    stroke-dasharray: 2 7;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.mp-map.is-planned .mp-route-base { opacity: 1; }
+
+.mp-route {
+    stroke: url(#mpRouteGrad);
+    stroke-width: 5;
+    filter: drop-shadow(0 0 4px rgba(255, 77, 141, 0.8));
+}
+
+.mp-city {
+    position: absolute;
+    top: 7%;
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.mp-city.sv { left: 7%; }
+.mp-city.st { right: 8%; }
+
+.mp-sea-label {
+    position: absolute;
+    left: 50%;
+    bottom: 3.5%;
+    transform: translateX(-50%);
+    font-size: 0.72em;
+    font-style: italic;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+    color: rgba(125, 170, 220, 0.55) !important;
+}
+
+/* Instrução de navegação no topo do mapa */
+.mp-banner {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    max-width: 92%;
+    padding: 0.45em 1em 0.45em 0.45em;
+    border-radius: 0.7em;
+    font-size: 0.85em;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff !important;
+    background: rgba(18, 18, 22, 0.92);
+    border: 1px solid rgba(255, 77, 141, 0.45);
+    box-shadow: 0 0.6em 1.4em -0.4em rgba(0, 0, 0, 0.7);
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mp-banner.is-on { opacity: 1; }
+.mp-banner.is-flash { animation: eduFlash 0.45s ease; }
+
+.mp-banner i {
+    width: 1.8em;
+    height: 1.8em;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 0.5em;
+    background: var(--t-grad);
+}
+
+.mp-banner-text { overflow: hidden; text-overflow: ellipsis; }
+
+@keyframes eduFlash {
+    0%   { transform: translateX(-50%) scale(1); }
+    40%  { transform: translateX(-50%) scale(1.06); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+/* Pinos das paradas: etiqueta com ícone e ponta embaixo */
+.mp-pin {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.25em 0.65em 0.25em 0.25em;
+    border-radius: 1em;
+    font-size: 0.72em;
+    white-space: nowrap;
+    color: #fff !important;
+    background: var(--c);
+    box-shadow: 0 0.4em 1em -0.3em rgba(0, 0, 0, 0.8), 0 0 1em color-mix(in srgb, var(--c) 45%, transparent);
+    transform: translate(-50%, calc(-100% - 0.55em)) scale(0.4);
+    transform-origin: 50% 130%;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.mp-pin::after {
     content: '';
     position: absolute;
-    left: calc(0.55em - 1px);
-    top: 0.6em;
-    width: 2px;
-    border-radius: 2px;
+    left: 50%;
+    bottom: -0.45em;
+    border: 0.3em solid transparent;
+    border-top: 0.35em solid var(--c);
+    transform: translateX(-50%);
 }
 
-.gr-list::before { bottom: 0.6em; background: rgba(255, 255, 255, 0.08); }
+.mp-pin.is-on { opacity: 1; transform: translate(-50%, calc(-100% - 0.55em)) scale(1); }
 
-.gr-list::after {
-    height: var(--h, 0px); /* calculado em edu-lab.js até o último nó aceso */
-    background: linear-gradient(var(--etec), var(--t-pink) 45%, var(--fatec));
-    transition: height 0.45s ease;
-}
-
-.gr-row {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.9em;
-    opacity: 0;
-    transform: translateX(-0.6em);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.gr-row.is-on { opacity: 1; transform: none; }
-
-.gr-node {
-    flex-shrink: 0;
-    width: 1.1em;
-    height: 1.1em;
-    margin-top: 0.12em;
+.mp-pin i {
+    width: 1.55em;
+    height: 1.55em;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    font-size: 1em;
+    font-size: 0.95em;
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.mp-pin b { font-weight: 700; color: inherit !important; }
+
+.mp-pin.etec,
+.mp-pin.tec { --c: var(--etec); }
+.mp-pin.fatec { --c: var(--fatec); }
+.mp-pin.goal { --c: var(--t-pink); background: var(--t-grad); }
+
+/* Ciclos da FATEC: pontos numerados na rota */
+.mp-dot {
+    position: absolute;
+    z-index: 3;
+    width: 1.35em;
+    height: 1.35em;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.62em;
+    font-weight: 700;
+    color: var(--t-muted) !important;
+    background: #24242d;
+    border: 2px solid rgba(162, 89, 255, 0.45);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mp-map.is-planned .mp-dot { opacity: 1; }
+
+.mp-dot.is-on {
+    color: #fff !important;
+    background: var(--fatec);
+    border-color: #fff;
+    box-shadow: 0 0 0.9em rgba(162, 89, 255, 0.9);
+}
+
+/* Matérias ao lado da pista: ícone apagado até a seta passar; o nome só
+   aparece na matéria atual (evita poluir o mapa) */
+.mp-poi {
+    position: absolute;
+    z-index: 3;
+    width: 1.55em;
+    height: 1.55em;
+    display: grid;
+    place-items: center;
+    border-radius: 0.45em;
+    font-size: 0.66em;
+    color: var(--t-muted) !important;
+    background: #1d1d25;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mp-map.is-planned .mp-poi { opacity: 0.75; }
+
+.mp-poi.etec { --c: var(--etec); }
+.mp-poi.fatec { --c: var(--fatec); }
+
+.mp-poi.is-on {
+    opacity: 1;
     color: #fff !important;
     background: var(--c);
-    box-shadow: 0 0 0 0.25em color-mix(in srgb, var(--c) 22%, transparent);
+    border-color: transparent;
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 0.8em color-mix(in srgb, var(--c) 70%, transparent);
 }
 
-.gr-node i { font-size: 0.55em; }
+/* Hackathon: só mais um ponto do caminho, sem destaque */
+.mp-poi.hack { width: 1.3em; height: 1.3em; font-size: 0.56em; }
+.mp-poi.hack.is-on { background: #3a3326; color: var(--gold) !important; box-shadow: none; }
 
-.gr-row.etec { --c: var(--etec); }
-.gr-row.fatec { --c: var(--fatec); }
-
-/* Merge (conclusão do curso): nó maior com capelo, centralizado no trilho */
-.gr-row.is-merge .gr-node {
-    width: 1.7em;
-    height: 1.7em;
-    margin: -0.18em -0.3em 0;
-    background: linear-gradient(135deg, var(--c), var(--t-pink));
-    box-shadow: 0 0 1.2em color-mix(in srgb, var(--c) 70%, transparent);
+.mp-poi b {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.45em);
+    padding: 0.2em 0.55em;
+    border-radius: 0.4em;
+    font-size: 0.95em;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff !important;
+    background: rgba(18, 18, 22, 0.95);
+    border: 1px solid var(--c);
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
 }
 
-.gr-row.is-merge .gr-node i { font-size: 0.7em; }
-.gr-row.is-merge.is-on .gr-node { animation: labPop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both; transform: scale(0.3); }
+.mp-poi.is-edge-right b { left: auto; right: 0; transform: none; }
+.mp-poi.is-edge-left b { left: 0; transform: none; }
 
-.gr-text { display: flex; flex-direction: column; gap: 0.15em; min-width: 0; }
-.gr-text b { font-size: 0.9em; font-weight: 600; color: var(--t-text) !important; }
-.gr-text small { font-size: 0.75em; color: var(--t-muted) !important; }
-.gr-row.is-merge .gr-text b { color: #fff !important; }
+.mp-poi.is-current { z-index: 6; transform: translate(-50%, -50%) scale(1.2); }
+.mp-poi.is-current b { opacity: 1; }
 
-/* Ciclos da FATEC enchendo um a um */
-.gr-cycles { display: flex; gap: 0.25em; margin: 0.25em 0 0.1em; }
-
-.gr-cycles i {
-    width: 1.8em;
-    height: 0.45em;
-    border-radius: 0.3em;
-    background: rgba(255, 255, 255, 0.1);
-    transition: background 0.25s ease, box-shadow 0.25s ease;
+/* "Você está aqui": seta que percorre a rota */
+.mp-car {
+    position: absolute;
+    z-index: 5;
+    width: 1.9em;
+    height: 1.9em;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.75em;
+    color: var(--t-pink) !important;
+    background: #fff;
+    box-shadow: 0 0 0 0.35em rgba(255, 77, 141, 0.35), 0 0 1.4em rgba(255, 77, 141, 0.85);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
-.gr-cycles i.is-on {
-    background: linear-gradient(90deg, var(--fatec), var(--t-pink));
-    box-shadow: 0 0 0.6em rgba(162, 89, 255, 0.6);
+.mp-car.is-on { opacity: 1; }
+.mp-car i { transform: rotate(var(--a, 0deg)); }
+
+/* --- Painel da viagem --- */
+.mp-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7em;
+    min-width: 0;
+    padding: 1em;
+    background: #121216;
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
 }
+
+.mp-side-label {
+    font-size: 0.68em;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--t-muted) !important;
+}
+
+.mp-side-dest { margin-top: -0.4em; font-size: 1.05em; color: #fff !important; }
+
+.mp-stop {
+    display: flex;
+    gap: 0.6em;
+    padding: 0.7em;
+    border-radius: 0.6em;
+    background: #1b1b22;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mp-stop.is-flash { animation: eduStop 0.5s ease; }
+
+@keyframes eduStop {
+    0%   { border-color: rgba(255, 77, 141, 0.9); box-shadow: 0 0 1em rgba(255, 77, 141, 0.5); }
+    100% { border-color: rgba(255, 255, 255, 0.06); box-shadow: none; }
+}
+
+.mp-stop-icon {
+    width: 2em;
+    height: 2em;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.85em;
+    color: #fff !important;
+    background: var(--t-grad);
+}
+
+.mp-stop-text { display: flex; flex-direction: column; gap: 0.15em; min-width: 0; }
+.mp-stop-title { font-size: 0.82em; line-height: 1.3; color: #fff !important; }
+.mp-stop-sub { font-size: 0.7em; line-height: 1.35; color: var(--t-muted) !important; }
+
+/* Matérias já percorridas (a mais recente entra primeiro) */
+.mp-subjects {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45em;
+    overflow: hidden;
+}
+
+.mp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.3em;
+    overflow: hidden;
+}
+
+.mp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.25em 0.55em;
+    border-radius: 1em;
+    font-size: 0.62em;
+    white-space: nowrap;
+    color: var(--t-text) !important;
+    background: color-mix(in srgb, var(--c) 16%, #1b1b22);
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    animation: eduChip 0.35s ease both;
+}
+
+.mp-chip.etec { --c: var(--etec); }
+.mp-chip.fatec { --c: var(--fatec); }
+.mp-chip i { color: var(--c) !important; }
+
+@keyframes eduChip {
+    from { opacity: 0; transform: translateY(-0.4em) scale(0.9); }
+    to   { opacity: 1; transform: none; }
+}
+
+.mp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4em;
+    margin-top: auto;
+}
+
+.mp-stats > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1em;
+    padding: 0.5em 0.2em;
+    border-radius: 0.5em;
+    background: #1b1b22;
+}
+
+.mp-stats small { font-size: 0.6em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t-muted) !important; }
+.mp-stats b { font-size: 0.95em; color: #fff !important; }
 
 /* -------------------------------------------------------------------------
-   Janela final: os dois diplomas
+   Chegada: "Você chegou ao destino!" com os dois diplomas
 ------------------------------------------------------------------------- */
-.win-diploma {
-    left: 12%;
-    right: 12%;
-    top: 7%;
-    bottom: calc(2.8em + 7%);
-    z-index: 8;
+.mp-arrive {
+    position: absolute;
+    inset: 2.2em 0 0;
+    z-index: 7;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.7em;
-    padding: 1.2em;
+    padding: 1em;
     text-align: center;
     background:
-        radial-gradient(circle at 50% 0%, rgba(255, 77, 141, 0.3), transparent 60%),
-        #121216;
-    border-color: rgba(255, 138, 61, 0.45);
+        radial-gradient(circle at 50% 10%, rgba(255, 77, 141, 0.28), transparent 60%),
+        rgba(10, 10, 14, 0.86);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s;
 }
 
+.mp-arrive.is-on { opacity: 1; visibility: visible; }
+
 .dp-cap {
-    width: 3.4em;
-    height: 3.4em;
+    width: 3.2em;
+    height: 3.2em;
     display: grid;
     place-items: center;
     border-radius: 50%;
@@ -190,57 +476,38 @@
     transform: scale(0.3);
 }
 
-.win-diploma.is-open .dp-cap { animation: labPop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.1s forwards; }
+.mp-arrive.is-on .dp-cap { animation: labPop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.1s forwards; }
 
-.dp-title { font-size: 1.6em; font-weight: 600; color: #fff !important; }
+.mp-arrive-title { font-size: 1.5em; font-weight: 600; color: #fff !important; }
+.mp-arrive-sub { font-size: 0.78em; color: var(--t-muted) !important; }
 
-.dp-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.8em;
-    width: 92%;
-}
+.mp-arrive-cards { display: flex; justify-content: center; gap: 0.7em; max-width: 92%; }
 
-/* Diploma: papel claro com moldura dupla e selo da instituição */
-.dp-card {
-    position: relative;
+/* Diploma: papel claro com moldura dupla */
+.mp-arrive-card {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0.3em;
-    padding: 1.6em 0.9em 0.9em;
+    gap: 0.55em;
+    padding: 0.6em 0.9em;
     border-radius: 0.6em;
+    text-align: left;
     color: #1f1f2e !important;
     background: #fbf7ef;
     border: 3px double color-mix(in srgb, var(--c) 70%, #b08d57);
     box-shadow: 0 0.8em 1.6em -0.6em rgba(0, 0, 0, 0.7);
     opacity: 0;
-    transform: translateY(1em) rotate(-2deg);
-    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 1.2, 0.4, 1);
+    transform: translateY(1em);
+    transition: opacity 0.45s ease 0.2s, transform 0.55s cubic-bezier(0.2, 1.2, 0.4, 1) 0.2s;
 }
 
-.dp-card.etec { --c: var(--etec); }
-.dp-card.fatec { --c: var(--fatec); transition-delay: 0.25s; }
-.win-diploma.is-open .dp-card { opacity: 1; transform: none; }
-.win-diploma.is-open .dp-card.etec { transform: rotate(-1.5deg); }
-.win-diploma.is-open .dp-card.fatec { transform: rotate(1.5deg); }
+.mp-arrive-card.etec { --c: var(--etec); }
+.mp-arrive-card.fatec { --c: var(--fatec); transition-delay: 0.4s; }
+.mp-arrive.is-on .mp-arrive-card { opacity: 1; transform: none; }
 
-.dp-seal {
-    position: absolute;
-    top: -0.9em;
-    width: 1.9em;
-    height: 1.9em;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    font-size: 0.95em;
-    color: #fff !important;
-    background: var(--c);
-    box-shadow: 0 0 0 0.2em #fbf7ef;
-}
-
-.dp-card b { font-size: 0.82em; line-height: 1.3; color: #1f1f2e !important; }
-.dp-card small { font-size: 0.72em; letter-spacing: 0.08em; color: #6b7280 !important; }
+.mp-arrive-card > i { font-size: 1.5em; color: var(--c) !important; }
+.mp-arrive-card > span { display: flex; flex-direction: column; gap: 0.1em; }
+.mp-arrive-card b { font-size: 0.78em; line-height: 1.3; color: #1f1f2e !important; }
+.mp-arrive-card small { font-size: 0.66em; letter-spacing: 0.08em; color: #6b7280 !important; }
 
 /* Confete */
 .dp-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -267,14 +534,19 @@
 .dp-confetti i:nth-child(6)  { left: 41%; animation-delay: 0.4s; }
 .dp-confetti i:nth-child(7)  { left: 48%; animation-delay: 0.2s; }
 .dp-confetti i:nth-child(8)  { left: 55%; animation-delay: 0.55s; }
-.dp-confetti i:nth-child(9)  { left: 62%; animation-delay: 0.0s; }
+.dp-confetti i:nth-child(9)  { left: 62%; animation-delay: 0s; }
 .dp-confetti i:nth-child(10) { left: 69%; animation-delay: 0.3s; }
 .dp-confetti i:nth-child(11) { left: 76%; animation-delay: 0.45s; }
 .dp-confetti i:nth-child(12) { left: 83%; animation-delay: 0.12s; }
 .dp-confetti i:nth-child(13) { left: 90%; animation-delay: 0.38s; }
 .dp-confetti i:nth-child(14) { left: 96%; animation-delay: 0.25s; }
 
-.win-diploma.is-open .dp-confetti i { animation-name: eduConfetti; animation-duration: 2.2s; animation-timing-function: ease-in; animation-fill-mode: forwards; }
+.mp-arrive.is-on .dp-confetti i {
+    animation-name: eduConfetti;
+    animation-duration: 2.2s;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
 
 @keyframes eduConfetti {
     0%   { opacity: 1; transform: translateY(0) rotate(0); }
@@ -286,14 +558,18 @@
 }
 
 /* -------------------------------------------------------------------------
-   Tela estreita (celular): histórico em cima, terminal embaixo
+   Tela estreita (celular): mapa em cima, painel da viagem embaixo
 ------------------------------------------------------------------------- */
 @container labscreen (max-width: 520px) {
-    #edu-lab .win-graph { left: 2%; right: 2%; top: 2.5%; bottom: auto; height: 64%; }
-    #edu-lab .win-term { left: 2%; right: 2%; width: auto; top: auto; bottom: calc(2.8em + 2%); height: 24%; }
-    #edu-lab .run-log { justify-content: flex-end; }
-    .gr-body { font-size: 1em; }
-    .gr-list { gap: 0.45em; }
-    .win-diploma { left: 3%; right: 3%; top: 4%; bottom: calc(2.8em + 4%); }
-    .dp-title { font-size: 1.3em; }
+    #edu-lab .win-map { left: 2%; right: 2%; top: 2.5%; }
+    .mp-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+    .mp-side { gap: 0.5em; padding: 0.6em; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .mp-side-label,
+    .mp-side-dest { display: none; }
+    .mp-subjects { flex: none; }
+    .mp-chips { flex-wrap: nowrap; }
+    .mp-stats { margin-top: 0; }
+    .mp-banner { top: 15%; font-size: 0.8em; }
+    .mp-arrive-cards { flex-direction: column; }
+    .mp-arrive-title { font-size: 1.25em; }
 }

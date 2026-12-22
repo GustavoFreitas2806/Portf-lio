@@ -1,0 +1,434 @@
+/* =========================================================================
+   16. HD LAB (atendimento de um chamado de HelpDesk)
+   Fica dentro do modal "Saiba mais" de Analista de HelpDesk (#modal-helpdesk).
+   Reaproveita o computador, as janelas, o cursor, os campos e o painel do
+   QA Lab (13-qa-lab.css); aqui ficam o chat, o aviso de chamado, a
+   documentação, o carrinho em homologação e a tela de chamado resolvido.
+   A animação é controlada por assets/js/modules/hd-lab.js.
+========================================================================= */
+.dk-icon-img.helpdesk { background: linear-gradient(135deg, #22d3ee, #7b8cff); }
+
+/* Ritmo igual ao do Dev Lab */
+#hd-lab .pc-screen[data-state="boot"] .boot-bar i { animation-duration: 1.15s; }
+
+#hd-lab .lab-cursor {
+    transition:
+        left 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+        top 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.3s ease;
+}
+
+/* -------------------------------------------------------------------------
+   Aviso de chamado novo
+------------------------------------------------------------------------- */
+.hd-toast {
+    position: absolute;
+    top: 4%;
+    right: 2%;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.6em 0.9em 0.6em 0.6em;
+    border-radius: 0.7em;
+    background: rgba(20, 20, 26, 0.96);
+    border: 1px solid rgba(255, 77, 141, 0.5);
+    box-shadow: 0 1em 2em -0.8em rgba(0, 0, 0, 0.9), 0 0 1.4em -0.4em rgba(255, 77, 141, 0.6);
+    opacity: 0;
+    transform: translateX(120%);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.hd-toast.is-on { opacity: 1; transform: none; }
+
+.hd-toast-icon {
+    width: 2.1em;
+    height: 2.1em;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff !important;
+    background: var(--t-grad);
+}
+
+.hd-toast.is-on .hd-toast-icon i { animation: hdBell 0.9s ease 0.3s 2; }
+
+@keyframes hdBell {
+    0%, 100% { transform: rotate(0); }
+    25%      { transform: rotate(18deg); }
+    75%      { transform: rotate(-18deg); }
+}
+
+.hd-toast-text { display: flex; flex-direction: column; gap: 0.1em; }
+.hd-toast-text b { font-size: 0.85em; color: #fff !important; }
+.hd-toast-text small { font-size: 0.72em; color: var(--t-muted) !important; }
+
+/* -------------------------------------------------------------------------
+   Janela do sistema de chamados (chat)
+------------------------------------------------------------------------- */
+.win-hd { left: 1.5%; width: 48%; }
+.win-hd .win-title i { color: #22d3ee; }
+
+.hd-head {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.6em 0.9em;
+    font-size: 0.85em;
+    background: #16161b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hd-avatar {
+    width: 2.1em;
+    height: 2.1em;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: 700;
+    color: #fff !important;
+    background: linear-gradient(135deg, #22d3ee, #a259ff);
+}
+
+.hd-who { display: flex; flex-direction: column; min-width: 0; }
+.hd-who b { font-size: 0.95em; color: #fff !important; }
+.hd-who small { font-size: 0.75em; color: var(--t-muted) !important; }
+
+.hd-ticket {
+    margin-left: auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85em;
+    color: var(--t-muted) !important;
+}
+
+.hd-status {
+    padding: 0.2em 0.6em;
+    border-radius: 1em;
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.hd-status[data-status="new"]  { color: #9fb0ff !important; background: rgba(123, 140, 255, 0.16); }
+.hd-status[data-status="work"] { color: #fbbf24 !important; background: rgba(251, 191, 36, 0.14); }
+.hd-status[data-status="done"] { color: #4ade80 !important; background: rgba(74, 222, 128, 0.14); }
+
+.hd-sla { font-size: 0.75em; white-space: nowrap; color: var(--t-muted) !important; }
+
+.hd-thread {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.55em;
+    padding: 0.8em;
+    background: #0b0b0e;
+}
+
+.hd-msg {
+    max-width: 82%;
+    padding: 0.55em 0.8em;
+    border-radius: 0.8em;
+    font-size: 0.82em;
+    line-height: 1.4;
+    animation: hdMsg 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+@keyframes hdMsg {
+    from { opacity: 0; transform: translateY(0.6em) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+}
+
+.hd-msg.user {
+    align-self: flex-start;
+    color: var(--t-text) !important;
+    background: #1f1f28;
+    border-bottom-left-radius: 0.2em;
+}
+
+.hd-msg.agent {
+    align-self: flex-end;
+    color: #fff !important;
+    background: linear-gradient(135deg, #ff4d8d, #a259ff);
+    border-bottom-right-radius: 0.2em;
+}
+
+/* Nota interna (só a equipe vê) e mensagens do sistema */
+.hd-msg.note,
+.hd-msg.sys {
+    align-self: center;
+    max-width: 94%;
+    padding: 0.4em 0.7em;
+    border-radius: 0.5em;
+    font-size: 0.72em;
+    text-align: center;
+}
+
+.hd-msg.note { color: #c7cdff !important; background: rgba(123, 140, 255, 0.1); border: 1px dashed rgba(123, 140, 255, 0.45); }
+.hd-msg.sys { color: #86efac !important; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.35); }
+.hd-msg i { margin-right: 0.3em; }
+
+/* "Digitando..." da cliente */
+.hd-msg.typing { display: flex; gap: 0.25em; padding: 0.7em 0.9em; }
+
+.hd-msg.typing i {
+    width: 0.4em;
+    height: 0.4em;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--t-muted);
+    animation: hdDot 1s ease-in-out infinite;
+}
+
+.hd-msg.typing i:nth-child(2) { animation-delay: 0.15s; }
+.hd-msg.typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes hdDot {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50%      { opacity: 1;   transform: translateY(-0.2em); }
+}
+
+/* Campo de resposta */
+.hd-input {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.5em 0.7em;
+    background: #121216;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hd-input-text {
+    flex: 1;
+    min-width: 0;
+    height: 1.9em;
+    display: flex;
+    align-items: center;
+    padding: 0 0.8em;
+    overflow: hidden;
+    border-radius: 1em;
+    font-size: 0.8em;
+    white-space: nowrap;
+    color: var(--t-text) !important;
+    background: #1b1b22;
+}
+
+.hd-input-text.is-typing::after {
+    content: '';
+    flex-shrink: 0;
+    width: 1px;
+    height: 1.1em;
+    margin-left: 1px;
+    background: var(--t-pink);
+    animation: labCaret 0.8s steps(1) infinite;
+}
+
+.hd-send {
+    width: 1.9em;
+    height: 1.9em;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.85em;
+    color: #fff !important;
+    background: var(--t-grad);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.hd-send.is-pressed { transform: scale(0.88); filter: brightness(0.9); }
+
+/* -------------------------------------------------------------------------
+   Janela de conferência: documentação + loja em homologação
+------------------------------------------------------------------------- */
+.win-check { left: 51%; right: 1.5%; top: 9%; z-index: 3; }
+
+.ck-tabs { display: flex; gap: 0.3em; min-width: 0; overflow: hidden; }
+
+.ck-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.3em 0.7em;
+    border-radius: 0.5em;
+    font-size: 0.75em;
+    white-space: nowrap;
+    color: var(--t-muted) !important;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ck-tab.is-active { color: var(--t-text) !important; background: #0b0b0e; box-shadow: inset 0 -2px 0 var(--t-pink); }
+
+.ck-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    color: #1f1f2e;
+    background: #f7f7fb;
+}
+
+.ck-view {
+    position: absolute;
+    inset: 0;
+    padding: 1.1em;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.6em);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+}
+
+.ck-view.is-on { opacity: 1; visibility: visible; transform: none; }
+
+.kb-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 0.8em;
+    font-size: 1.05em;
+    color: #1f1f2e !important;
+}
+
+.kb-title i { color: #6d28d9; }
+
+.kb-line {
+    margin: 0 0 0.5em;
+    padding: 0.5em 0.7em;
+    border-radius: 0.5em;
+    font-size: 0.82em;
+    color: #374151 !important;
+    background: #fff;
+    border: 2px solid transparent;
+    box-shadow: 0 0.2em 0.6em rgba(31, 31, 46, 0.06);
+    transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.kb-line b { color: #6d28d9 !important; }
+
+/* Regra destacada quando o analista a encontra */
+.kb-rule.is-hl { color: #92400e !important; background: #fef3c7; border-color: #f59e0b; }
+.kb-rule i { color: #9ca3af; }
+.kb-rule.is-hl i { color: #f59e0b; }
+
+/* Carrinho */
+.ck-shop .pi { width: 2.4em; height: 2.4em; font-size: 1em; flex-shrink: 0; }
+
+.cart-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.6em;
+    border-radius: 0.6em;
+    font-size: 0.85em;
+    background: #fff;
+    box-shadow: 0 0.2em 0.6em rgba(31, 31, 46, 0.06);
+}
+
+.cart-row b { margin-left: auto; color: #6d28d9 !important; }
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6em 0.2em;
+    font-size: 0.85em;
+    color: #374151 !important;
+}
+
+.cart-total b { color: #1f1f2e !important; }
+
+.cart-coupon { display: flex; align-items: center; gap: 0.5em; }
+.cart-fld { flex: 1; margin: 0; }
+
+.cart-apply {
+    padding: 0.5em 0.9em;
+    border-radius: 0.5em;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #fff !important;
+    background: linear-gradient(90deg, #ff8a3d, #ff4d8d);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.cart-apply.is-pressed { transform: scale(0.95); filter: brightness(0.9); }
+
+.cart-msg,
+.cart-verdict {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    margin: 0.6em 0 0;
+    padding: 0.45em 0.6em;
+    border-radius: 0.5em;
+    font-size: 0.78em;
+    opacity: 0;
+    transform: translateY(0.4em);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cart-msg { color: #b91c1c !important; background: #fee2e2; }
+.cart-verdict { color: #15803d !important; background: #dcfce7; font-weight: 600; }
+.cart-msg.is-on,
+.cart-verdict.is-on { opacity: 1; transform: none; }
+
+/* -------------------------------------------------------------------------
+   Resultado: chamado resolvido
+------------------------------------------------------------------------- */
+.hd-done {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 1em;
+    text-align: center;
+    color: #fff;
+    background: rgba(12, 12, 14, 0.78);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.hd-done.is-on { opacity: 1; visibility: visible; }
+.hd-done.is-on .check-circle { animation: labPop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
+.hd-done strong { font-size: 1.5em; color: #fff !important; }
+.hd-done small { max-width: 72%; font-size: 0.85em; line-height: 1.4; color: #d4d4d8 !important; }
+
+.hd-stars { display: flex; gap: 0.25em; font-size: 1.1em; }
+
+.hd-stars i {
+    color: #fbbf24;
+    opacity: 0;
+    transform: scale(0.3);
+}
+
+.hd-done.is-on .hd-stars i { animation: labPop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) forwards; opacity: 1; }
+.hd-done.is-on .hd-stars i:nth-child(2) { animation-delay: 0.1s; }
+.hd-done.is-on .hd-stars i:nth-child(3) { animation-delay: 0.2s; }
+.hd-done.is-on .hd-stars i:nth-child(4) { animation-delay: 0.3s; }
+.hd-done.is-on .hd-stars i:nth-child(5) { animation-delay: 0.4s; }
+
+/* -------------------------------------------------------------------------
+   Tela estreita (celular): chat ocupa a tela; a conferência abre por cima
+   da parte de baixo e some quando termina, deixando o chat inteiro à vista
+------------------------------------------------------------------------- */
+@container labscreen (max-width: 520px) {
+    #hd-lab .win-hd { left: 2%; right: 2%; width: auto; top: 2.5%; }
+    #hd-lab .win-check { left: 2%; right: 2%; top: 44%; }
+    #hd-lab .win-check.is-done { opacity: 0; visibility: hidden; }
+    .hd-ticket { display: none; }
+    .hd-toast { right: 3%; left: 3%; }
+}

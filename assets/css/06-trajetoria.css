@@ -638,6 +638,113 @@
 #trajetoria .xp-card-top { margin-bottom: 1.2rem; }
 #trajetoria .xp-company { margin-bottom: 1.2rem; }
 #trajetoria .xp-desc { margin-bottom: 1.6rem; line-height: 1.65; }
+
+/* =========================================================================
+   6.2 CONTRIBUIÇÕES DO CARGO (em cada cartão da linha do tempo)
+   Faixa com uma frase curta + botão que abre o modal com o que fiz no time
+   (ex.: #modal-qa-atuacoes). Os cartões dos modais usam .concept-card.
+========================================================================= */
+.xp-work {
+    display: flex;
+    flex-wrap: wrap; /* ícone + texto em cima, botão embaixo (os cartões da linha do tempo são estreitos) */
+    align-items: center;
+    gap: 1.4rem;
+    margin-bottom: 1.8rem;
+    padding: 1.4rem 1.6rem;
+    border-radius: 1.4rem;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(rgba(255, 138, 61, 0.07), rgba(255, 77, 141, 0.07)) padding-box,
+        linear-gradient(135deg, rgba(255, 138, 61, 0.55), rgba(255, 77, 141, 0.35), rgba(162, 89, 255, 0.45)) border-box;
+}
+
+.xp-work-icon {
+    flex-shrink: 0;
+    width: 4rem;
+    height: 4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1.2rem;
+    font-size: 1.7rem;
+    color: #fff;
+    background: var(--t-grad);
+    box-shadow: 0 10px 24px -10px rgba(255, 77, 141, 0.8);
+}
+
+.xp-work-icon i { color: inherit; }
+
+.xp-work-body { flex: 1; min-width: 0; }
+
+.xp-work-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--t-orange);
+}
+
+.xp-work-text {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.55;
+    color: var(--t-text);
+}
+
+.xp-work-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.6rem;
+    border-radius: 999px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--t-grad);
+    box-shadow: 0 12px 26px -14px rgba(255, 77, 141, 0.9);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.xp-work-btn span,
+.xp-work-btn i { color: inherit; }
+
+.xp-work-btn i { font-size: 1.1rem; transition: transform 0.3s ease; }
+
+.xp-work-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -12px rgba(255, 77, 141, 1);
+}
+
+.xp-work-btn:hover i { transform: translateX(3px); }
+
+/* Etiquetas de tecnologia/assunto dentro dos cartões do modal de atuações */
+.work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+}
+
+.work-tags span {
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #c7cdff;
+    background: rgba(123, 140, 255, 0.1);
+    border: 1px solid rgba(123, 140, 255, 0.28);
+}
+
+/* Celular: o cartão é ainda mais estreito, então o ícone sai e o texto ocupa a largura toda */
+@media (max-width: 700px) {
+    .xp-work { padding: 1.4rem; gap: 1.2rem; }
+    .xp-work-icon { display: none; }
+    .xp-work-body { flex-basis: 100%; }
+}
 #trajetoria .edu-card { padding: 2.8rem; }
 #trajetoria .edu-icon { width: 5rem; height: 5rem; margin-bottom: 1.6rem; font-size: 2rem; }
 

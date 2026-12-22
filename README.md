@@ -22,7 +22,8 @@ assets/
 │   ├── 11-lightbox.css     Imagem em tela cheia
 │   ├── 13-qa-lab.css       QA Lab (computador com o teste animado, no modal de Analista de QA)
 │   ├── 14-dev-lab.css      Dev Lab (editor, terminal e carrinho, no modal de Desenvolvedor)
-│   ├── 15-edu-lab.css      Edu Lab (formação como git graph e diplomas, no modal de Estudante)
+│   ├── 15-edu-lab.css      Edu Lab (formação como rota de GPS do Técnico ao Tecnólogo, no modal de Estudante)
+│   ├── 16-hd-lab.css       HD Lab (atendimento de um chamado no chat, no modal de HelpDesk)
 │   └── 12-responsivo.css   Ajustes gerais para tablet e celular (carregado por último)
 ├── js/
 │   ├── i18n/
@@ -39,6 +40,7 @@ assets/
 │       ├── qa-lab.js       Roteiro da animação do QA Lab (textos PT/EN ficam neste arquivo)
 │       ├── dev-lab.js      Roteiro da animação do Dev Lab (textos PT/EN ficam neste arquivo)
 │       ├── edu-lab.js      Roteiro da animação do Edu Lab (textos PT/EN ficam neste arquivo)
+│       ├── hd-lab.js       Roteiro da animação do HD Lab (textos PT/EN ficam neste arquivo)
 │       └── mural-link.js   Cabo de dados que liga o Mural à galeria do Destaque
 ├── img/
 │   ├── perfil/             Fotos e avatar (gustavo.jpg, eu-ios.png)

@@ -850,12 +850,14 @@
 .lab-panel-top {
     display: flex;
     align-items: center;
+    flex-wrap: wrap; /* no celular o status desce para a linha de baixo em vez de vazar */
     justify-content: space-between;
     gap: 1rem;
     margin-bottom: 1.2rem;
 }
 
 .lab-panel-top .feat-label { margin: 0; }
+.lab-status { white-space: nowrap; }
 
 .lab-status {
     display: inline-flex;
